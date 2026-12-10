@@ -1,0 +1,1177 @@
+// Logical world space is 1000 x 600 for clean responsive scaling across all viewports.
+export const WORLD_WIDTH = 1000;
+export const WORLD_HEIGHT = 600;
+export const MAX_LOADOUT_SLOTS = 6;
+
+export const TOWERS = {
+  scout: {
+    id: 'scout',
+    name: 'Scout',
+    role: 'Rapid',
+    starter: true,
+    shopCost: 0,
+    placeCost: 150,
+    color: '#38bdf8',
+    accent: '#bae6fd',
+    desc: 'Fast, affordable single-target unit with crisp pistol and carbine upgrades.',
+    tiers: [
+      {
+        name: 'Service Sidearm',
+        upgradeCost: 0,
+        damage: 11,
+        range: 145,
+        fireRate: 2.2,
+        armorPierce: 0,
+        camoDetect: false,
+        desc: 'Reliable light pistol fire'
+      },
+      {
+        name: 'Twin Autopistols',
+        upgradeCost: 160,
+        damage: 15,
+        range: 160,
+        fireRate: 3.1,
+        armorPierce: 0.1,
+        camoDetect: false,
+        desc: 'Dual barrels & faster fire rate'
+      },
+      {
+        name: 'Tactical Carbine',
+        upgradeCost: 340,
+        damage: 24,
+        range: 185,
+        fireRate: 3.8,
+        armorPierce: 0.25,
+        camoDetect: true,
+        desc: 'Holosight adds Camo detection'
+      },
+      {
+        name: 'Spec-Ops Pulse Rifle',
+        upgradeCost: 680,
+        damage: 40,
+        range: 210,
+        fireRate: 4.8,
+        armorPierce: 0.45,
+        camoDetect: true,
+        desc: 'Overclocked pulse rounds + aura'
+      }
+    ]
+  },
+
+  sniper: {
+    id: 'sniper',
+    name: 'Sniper',
+    role: 'Precision',
+    starter: true,
+    shopCost: 0,
+    placeCost: 260,
+    color: '#22c55e',
+    accent: '#bbf7d0',
+    desc: 'Long-range marksman; upgrades unlock Camo vision and heavy armor penetration.',
+    tiers: [
+      {
+        name: 'Bolt-Action Marksman',
+        upgradeCost: 0,
+        damage: 45,
+        range: 270,
+        fireRate: 0.72,
+        armorPierce: 0.25,
+        camoDetect: false,
+        desc: 'High-impact long-range shots'
+      },
+      {
+        name: 'Thermal Recon Scope',
+        upgradeCost: 260,
+        damage: 78,
+        range: 315,
+        fireRate: 0.85,
+        armorPierce: 0.5,
+        camoDetect: true,
+        desc: 'Reveals Camo & pierces 50% armor'
+      },
+      {
+        name: 'Anti-Materiel .50 Cal',
+        upgradeCost: 540,
+        damage: 145,
+        range: 360,
+        fireRate: 1.0,
+        armorPierce: 0.85,
+        camoDetect: true,
+        desc: '85% armor shred & heavy muzzle'
+      },
+      {
+        name: 'Ghost Protocol AMR',
+        upgradeCost: 1100,
+        damage: 265,
+        range: 420,
+        fireRate: 1.25,
+        armorPierce: 1.0,
+        camoDetect: true,
+        desc: '100% armor ignore & lethal crits'
+      }
+    ]
+  },
+
+  frost: {
+    id: 'frost',
+    name: 'Frost Mage',
+    role: 'Control',
+    starter: false,
+    shopCost: 800,
+    placeCost: 300,
+    color: '#67e8f9',
+    accent: '#ecfeff',
+    desc: 'Fires crystalline shards that chill enemies; higher tiers unleash AoE freeze bursts.',
+    tiers: [
+      {
+        name: 'Cryo Initiate',
+        upgradeCost: 0,
+        damage: 14,
+        range: 155,
+        fireRate: 1.35,
+        slowAmount: 0.28,
+        slowDuration: 2.2,
+        freezeBurstRadius: 0,
+        freezeDuration: 0,
+        armorPierce: 0.15,
+        camoDetect: false,
+        desc: 'Slows enemies by 28%'
+      },
+      {
+        name: 'Glacier Weaver',
+        upgradeCost: 280,
+        damage: 24,
+        range: 175,
+        fireRate: 1.6,
+        slowAmount: 0.38,
+        slowDuration: 2.8,
+        freezeBurstRadius: 58,
+        freezeDuration: 0.35,
+        armorPierce: 0.25,
+        camoDetect: false,
+        desc: 'Adds 58px AoE frost shatter'
+      },
+      {
+        name: 'Permafrost Arcanist',
+        upgradeCost: 580,
+        damage: 42,
+        range: 195,
+        fireRate: 1.85,
+        slowAmount: 0.48,
+        slowDuration: 3.4,
+        freezeBurstRadius: 82,
+        freezeDuration: 0.7,
+        armorPierce: 0.35,
+        camoDetect: true,
+        desc: 'Brief solid freeze + Camo vision'
+      },
+      {
+        name: 'Absolute Zero Sovereign',
+        upgradeCost: 1150,
+        damage: 74,
+        range: 225,
+        fireRate: 2.2,
+        slowAmount: 0.58,
+        slowDuration: 4.0,
+        freezeBurstRadius: 110,
+        freezeDuration: 1.1,
+        armorPierce: 0.5,
+        camoDetect: true,
+        desc: 'Massive AoE freeze nova bursts'
+      }
+    ]
+  },
+
+  mortar: {
+    id: 'mortar',
+    name: 'Mortar',
+    role: 'Splash',
+    starter: false,
+    shopCost: 1200,
+    placeCost: 420,
+    color: '#f59e0b',
+    accent: '#fef3c7',
+    desc: 'Lobbed artillery shells with heavy splash; upgrades add cluster submunitions and napalm.',
+    tiers: [
+      {
+        name: 'Field Howitzer',
+        upgradeCost: 0,
+        damage: 46,
+        range: 240,
+        fireRate: 0.58,
+        splashRadius: 68,
+        clusterCount: 0,
+        napalmDps: 0,
+        napalmDuration: 0,
+        armorPierce: 0.3,
+        camoDetect: false,
+        desc: 'Explosive 68px blast radius'
+      },
+      {
+        name: 'Heavy Siege Tube',
+        upgradeCost: 380,
+        damage: 78,
+        range: 270,
+        fireRate: 0.68,
+        splashRadius: 84,
+        clusterCount: 0,
+        napalmDps: 0,
+        napalmDuration: 0,
+        armorPierce: 0.45,
+        camoDetect: false,
+        desc: 'Wider shockwave & larger caliber'
+      },
+      {
+        name: 'Cluster Battery',
+        upgradeCost: 760,
+        damage: 115,
+        range: 300,
+        fireRate: 0.76,
+        splashRadius: 96,
+        clusterCount: 3,
+        napalmDps: 0,
+        napalmDuration: 0,
+        armorPierce: 0.6,
+        camoDetect: false,
+        desc: 'Splits into 3 cluster bomblets'
+      },
+      {
+        name: 'Thermobaric Napalm Cannon',
+        upgradeCost: 1450,
+        damage: 175,
+        range: 335,
+        fireRate: 0.88,
+        splashRadius: 112,
+        clusterCount: 4,
+        napalmDps: 36,
+        napalmDuration: 4.0,
+        armorPierce: 0.75,
+        camoDetect: true,
+        desc: '4 clusters + burning napalm zone'
+      }
+    ]
+  },
+
+  pyro: {
+    id: 'pyro',
+    name: 'Pyromancer',
+    role: 'Burn DoT',
+    starter: false,
+    shopCost: 1750,
+    placeCost: 480,
+    color: '#fb923c',
+    accent: '#fed7aa',
+    desc: 'Sprays continuous flame cones applying stacking Burn DoT; upgrades unleash blue-white plasma fire.',
+    tiers: [
+      {
+        name: 'Fuel Igniter',
+        upgradeCost: 0,
+        damage: 10,
+        range: 132,
+        fireRate: 4.5,
+        burnDps: 8,
+        burnDuration: 3.5,
+        burnMaxStacks: 3,
+        coneAngle: 0.45,
+        blueFlame: false,
+        armorPierce: 0.2,
+        camoDetect: false,
+        desc: 'Stacking Burn DoT (max 3)'
+      },
+      {
+        name: 'Pressurized Flamer',
+        upgradeCost: 420,
+        damage: 16,
+        range: 148,
+        fireRate: 5.2,
+        burnDps: 14,
+        burnDuration: 4.0,
+        burnMaxStacks: 5,
+        coneAngle: 0.58,
+        blueFlame: false,
+        armorPierce: 0.35,
+        camoDetect: false,
+        desc: 'Wider cone & 5 burn stacks'
+      },
+      {
+        name: 'Cobalt Plasma Torch',
+        upgradeCost: 860,
+        damage: 25,
+        range: 166,
+        fireRate: 6.0,
+        burnDps: 24,
+        burnDuration: 4.5,
+        burnMaxStacks: 6,
+        coneAngle: 0.72,
+        blueFlame: true,
+        armorPierce: 0.55,
+        camoDetect: true,
+        desc: 'Blue-white flames melt armor'
+      },
+      {
+        name: 'Solar Flare Incinerator',
+        upgradeCost: 1650,
+        damage: 38,
+        range: 188,
+        fireRate: 7.0,
+        burnDps: 40,
+        burnDuration: 5.0,
+        burnMaxStacks: 8,
+        coneAngle: 0.88,
+        blueFlame: true,
+        armorPierce: 0.75,
+        camoDetect: true,
+        desc: 'Ultra-wide blue-white inferno'
+      }
+    ]
+  },
+
+  tesla: {
+    id: 'tesla',
+    name: 'Tesla Coil',
+    role: 'Chain',
+    starter: false,
+    shopCost: 2400,
+    placeCost: 600,
+    color: '#a855f7',
+    accent: '#e9d5ff',
+    desc: 'Discharges chain lightning across up to 4 enemies; upgrades add high-voltage stun arcs.',
+    tiers: [
+      {
+        name: 'Arc Pylon',
+        upgradeCost: 0,
+        damage: 32,
+        range: 165,
+        fireRate: 1.35,
+        chainCount: 3,
+        chainRange: 105,
+        stunDuration: 0,
+        armorPierce: 0.4,
+        camoDetect: false,
+        desc: 'Jumps across 3 targets'
+      },
+      {
+        name: 'Capacitor Spire',
+        upgradeCost: 520,
+        damage: 54,
+        range: 185,
+        fireRate: 1.55,
+        chainCount: 4,
+        chainRange: 120,
+        stunDuration: 0.25,
+        armorPierce: 0.55,
+        camoDetect: false,
+        desc: '4-target chain + brief micro-stun'
+      },
+      {
+        name: 'Storm Conduit',
+        upgradeCost: 1020,
+        damage: 88,
+        range: 205,
+        fireRate: 1.8,
+        chainCount: 4,
+        chainRange: 138,
+        stunDuration: 0.55,
+        armorPierce: 0.7,
+        camoDetect: true,
+        desc: 'Strong stun arcs + Camo reveal'
+      },
+      {
+        name: 'Megavolt Tempest Core',
+        upgradeCost: 1950,
+        damage: 148,
+        range: 230,
+        fireRate: 2.1,
+        chainCount: 4,
+        chainRange: 160,
+        stunDuration: 0.9,
+        armorPierce: 0.85,
+        camoDetect: true,
+        desc: 'Overcharged 4-chain stun storm'
+      }
+    ]
+  },
+
+  turret: {
+    id: 'turret',
+    name: 'Turret',
+    role: 'Heavy DPS',
+    starter: false,
+    shopCost: 3000,
+    placeCost: 750,
+    color: '#ef4444',
+    accent: '#fecaca',
+    desc: 'Heavy rotary minigun delivering relentless single-target DPS with multi-barrel upgrades.',
+    tiers: [
+      {
+        name: 'Rotary Vulcan',
+        upgradeCost: 0,
+        damage: 16,
+        range: 185,
+        fireRate: 6.2,
+        barrelCount: 1,
+        heatGlow: false,
+        armorPierce: 0.2,
+        camoDetect: false,
+        desc: 'High-RPM rotary barrel'
+      },
+      {
+        name: 'Twin-Linked Gatling',
+        upgradeCost: 680,
+        damage: 26,
+        range: 205,
+        fireRate: 7.8,
+        barrelCount: 2,
+        heatGlow: false,
+        armorPierce: 0.35,
+        camoDetect: false,
+        desc: 'Dual barrels & reinforced mount'
+      },
+      {
+        name: 'Quad-Core Shredder',
+        upgradeCost: 1380,
+        damage: 42,
+        range: 225,
+        fireRate: 9.6,
+        barrelCount: 4,
+        heatGlow: true,
+        armorPierce: 0.55,
+        camoDetect: true,
+        desc: 'Quad barrels + glowing heat vents'
+      },
+      {
+        name: 'Apocalypse Minigun',
+        upgradeCost: 2600,
+        damage: 70,
+        range: 250,
+        fireRate: 11.8,
+        barrelCount: 4,
+        heatGlow: true,
+        armorPierce: 0.75,
+        camoDetect: true,
+        desc: 'Maximum sustained DPS overdrive'
+      }
+    ]
+  },
+
+  railgunner: {
+    id: 'railgunner',
+    name: 'Railgunner',
+    role: 'Pierce',
+    starter: false,
+    shopCost: 5000,
+    placeCost: 1050,
+    color: '#6366f1',
+    accent: '#c7d2fe',
+    desc: 'Ultra-long-range electromagnetic cannon piercing enemies in a line for massive armor-shredding burst.',
+    tiers: [
+      {
+        name: 'Gauss Prototype',
+        upgradeCost: 0,
+        damage: 165,
+        range: 310,
+        fireRate: 0.42,
+        pierceCount: 3,
+        beamWidth: 5,
+        railRings: 1,
+        armorPierce: 0.85,
+        camoDetect: false,
+        desc: 'Pierces 3 enemies in a line'
+      },
+      {
+        name: 'Dual-Rail Accelerator',
+        upgradeCost: 950,
+        damage: 295,
+        range: 355,
+        fireRate: 0.48,
+        pierceCount: 5,
+        beamWidth: 7,
+        railRings: 2,
+        armorPierce: 0.95,
+        camoDetect: true,
+        desc: 'Pierces 5 + Camo lock-on'
+      },
+      {
+        name: 'Hypervelocity Lance',
+        upgradeCost: 1900,
+        damage: 520,
+        range: 405,
+        fireRate: 0.55,
+        pierceCount: 7,
+        beamWidth: 9,
+        railRings: 3,
+        armorPierce: 1.0,
+        camoDetect: true,
+        desc: '100% armor shred + 3 EM rings'
+      },
+      {
+        name: 'Orbital Singularity Rail',
+        upgradeCost: 3400,
+        damage: 940,
+        range: 465,
+        fireRate: 0.65,
+        pierceCount: 10,
+        beamWidth: 12,
+        railRings: 4,
+        armorPierce: 1.0,
+        camoDetect: true,
+        desc: 'Pierces 10 enemies with plasma beam'
+      }
+    ]
+  }
+};
+
+export const TOWER_LIST = Object.values(TOWERS);
+
+export const MAPS = [
+  {
+    id: 'grassland',
+    name: 'Grassland Switchbacks',
+    subtitle: 'Verdant valley with long S-curve kill zones',
+    theme: {
+      bg: '#1b3123',
+      bgAccent: '#23402e',
+      pathOuter: '#5b4b38',
+      pathInner: '#7d694f',
+      pathLine: 'rgba(255,244,214,0.12)',
+      decorColor: '#132419',
+      accentGlow: '#4ade80'
+    },
+    pathWidth: 48,
+    waypoints: [
+      { x: -20, y: 120 },
+      { x: 240, y: 120 },
+      { x: 240, y: 470 },
+      { x: 510, y: 470 },
+      { x: 510, y: 135 },
+      { x: 775, y: 135 },
+      { x: 775, y: 445 },
+      { x: 1020, y: 445 }
+    ],
+    scenery: [
+      { type: 'tree', x: 110, y: 270, r: 22 },
+      { type: 'tree', x: 145, y: 315, r: 18 },
+      { type: 'tree', x: 95, y: 485, r: 24 },
+      { type: 'rock', x: 375, y: 295, r: 17 },
+      { type: 'tree', x: 640, y: 280, r: 22 },
+      { type: 'tree', x: 668, y: 325, r: 17 },
+      { type: 'rock', x: 895, y: 230, r: 20 },
+      { type: 'tree', x: 910, y: 175, r: 22 }
+    ]
+  },
+  {
+    id: 'volcanic',
+    name: 'Volcanic Caldera',
+    subtitle: 'Basalt cliffs and a central lava hairpin choke',
+    theme: {
+      bg: '#231618',
+      bgAccent: '#301b1e',
+      pathOuter: '#442b29',
+      pathInner: '#5e3d39',
+      pathLine: 'rgba(251,146,60,0.2)',
+      decorColor: '#f97316',
+      accentGlow: '#fb923c'
+    },
+    pathWidth: 46,
+    waypoints: [
+      { x: -20, y: 300 },
+      { x: 170, y: 300 },
+      { x: 170, y: 110 },
+      { x: 620, y: 110 },
+      { x: 620, y: 340 },
+      { x: 360, y: 340 },
+      { x: 360, y: 495 },
+      { x: 825, y: 495 },
+      { x: 825, y: 215 },
+      { x: 1020, y: 215 }
+    ],
+    scenery: [
+      { type: 'lava', x: 485, y: 225, r: 34 },
+      { type: 'lava', x: 120, y: 470, r: 30 },
+      { type: 'rock', x: 255, y: 220, r: 18 },
+      { type: 'rock', x: 725, y: 360, r: 22 },
+      { type: 'lava', x: 755, y: 105, r: 26 },
+      { type: 'rock', x: 925, y: 440, r: 24 }
+    ]
+  },
+  {
+    id: 'foundry',
+    name: 'Toxic Foundry',
+    subtitle: 'Industrial catwalks with sharp 90° acid corridors',
+    theme: {
+      bg: '#121c1d',
+      bgAccent: '#182729',
+      pathOuter: '#2d3b42',
+      pathInner: '#41535c',
+      pathLine: 'rgba(132,204,22,0.22)',
+      decorColor: '#84cc16',
+      accentGlow: '#a3e635'
+    },
+    pathWidth: 46,
+    waypoints: [
+      { x: 120, y: -20 },
+      { x: 120, y: 490 },
+      { x: 340, y: 490 },
+      { x: 340, y: 125 },
+      { x: 580, y: 125 },
+      { x: 580, y: 490 },
+      { x: 840, y: 490 },
+      { x: 840, y: 130 },
+      { x: 1020, y: 130 }
+    ],
+    scenery: [
+      { type: 'vat', x: 230, y: 280, r: 28 },
+      { type: 'vat', x: 460, y: 315, r: 30 },
+      { type: 'vat', x: 710, y: 295, r: 28 },
+      { type: 'crate', x: 230, y: 110, r: 18 },
+      { type: 'crate', x: 710, y: 110, r: 18 },
+      { type: 'crate', x: 460, y: 490, r: 18 }
+    ]
+  }
+];
+
+export const DIFFICULTIES = {
+  normal: {
+    id: 'normal',
+    name: 'Normal Mode',
+    waves: 20,
+    rewardMin: 200,
+    rewardMax: 300,
+    startCash: 450,
+    lives: 100,
+    hpScale: 1.0,
+    color: '#22c55e',
+    bossName: 'Grave Titan',
+    summary: 'Zombies, Runners, Armored Brutes & Wave 20 Grave Titan.'
+  },
+  molten: {
+    id: 'molten',
+    name: 'Molten Mode',
+    waves: 25,
+    rewardMin: 600,
+    rewardMax: 850,
+    startCash: 525,
+    lives: 100,
+    hpScale: 1.25,
+    color: '#f97316',
+    bossName: 'Molten Overlord',
+    summary: 'Burn-slow immune magma foes, Lava Hounds, Obsidian Golems & summoning Boss.'
+  },
+  poison: {
+    id: 'poison',
+    name: 'Poison Mode',
+    waves: 40,
+    rewardMin: 1500,
+    rewardMax: 1800,
+    startCash: 600,
+    lives: 100,
+    hpScale: 1.45,
+    color: '#84cc16',
+    bossName: 'Plague Colossus',
+    summary: 'Acid Spitters (range debuff), Sludge Splitters (split on death) & Wave 40 Boss.'
+  },
+  nightmare: {
+    id: 'nightmare',
+    name: 'Nightmare Abyss',
+    waves: 45,
+    rewardMin: 1900,
+    rewardMax: 2250,
+    startCash: 700,
+    lives: 100,
+    hpScale: 1.75,
+    color: '#a855f7',
+    bossName: 'Abyssal Sovereign',
+    summary: 'Void-armored elites, Camo Phase Stalkers, regenerating Husks & Wave 45 Boss.'
+  }
+};
+
+export const DIFFICULTY_LIST = Object.values(DIFFICULTIES);
+
+export const ENEMY_TYPES = {
+  // Normal Mode
+  zombie: {
+    id: 'zombie',
+    name: 'Zombie',
+    hp: 48,
+    speed: 52,
+    armor: 0,
+    reward: 12,
+    damage: 3,
+    radius: 11,
+    color: '#65a30d',
+    outline: '#365314',
+    traits: []
+  },
+  runner: {
+    id: 'runner',
+    name: 'Runner',
+    hp: 34,
+    speed: 92,
+    armor: 0,
+    reward: 14,
+    damage: 3,
+    radius: 9.5,
+    color: '#eab308',
+    outline: '#713f12',
+    traits: ['Fast']
+  },
+  armored_brute: {
+    id: 'armored_brute',
+    name: 'Armored Brute',
+    hp: 155,
+    speed: 38,
+    armor: 0.42,
+    reward: 26,
+    damage: 6,
+    radius: 14,
+    color: '#94a3b8',
+    outline: '#334155',
+    traits: ['Armored']
+  },
+  iron_juggernaut: {
+    id: 'iron_juggernaut',
+    name: 'Iron Juggernaut',
+    hp: 1150,
+    speed: 30,
+    armor: 0.45,
+    reward: 160,
+    damage: 25,
+    radius: 21,
+    color: '#64748b',
+    outline: '#f8fafc',
+    isBoss: true,
+    traits: ['Mini-Boss', 'Armored']
+  },
+  grave_titan: {
+    id: 'grave_titan',
+    name: 'Grave Titan',
+    hp: 5600,
+    speed: 25,
+    armor: 0.35,
+    reward: 500,
+    damage: 100,
+    radius: 26,
+    color: '#4d7c0f',
+    outline: '#bef264',
+    isBoss: true,
+    traits: ['Final Boss', 'Armored']
+  },
+
+  // Molten Mode
+  cinder_walker: {
+    id: 'cinder_walker',
+    name: 'Cinder Walker',
+    hp: 75,
+    speed: 56,
+    armor: 0.1,
+    reward: 15,
+    damage: 4,
+    radius: 11.5,
+    color: '#ea580c',
+    outline: '#7c2d12',
+    burnSlowImmune: true,
+    traits: ['Fire Immune']
+  },
+  lava_hound: {
+    id: 'lava_hound',
+    name: 'Lava Hound',
+    hp: 55,
+    speed: 105,
+    armor: 0.05,
+    reward: 17,
+    damage: 4,
+    radius: 10,
+    color: '#f97316',
+    outline: '#fef08a',
+    burnSlowImmune: true,
+    traits: ['Fast', 'Fire Immune']
+  },
+  obsidian_golem: {
+    id: 'obsidian_golem',
+    name: 'Obsidian Golem',
+    hp: 290,
+    speed: 34,
+    armor: 0.62,
+    reward: 36,
+    damage: 8,
+    radius: 15.5,
+    color: '#27272a',
+    outline: '#f97316',
+    burnSlowImmune: true,
+    traits: ['Heavy Armor', 'Fire Immune']
+  },
+  fire_imp: {
+    id: 'fire_imp',
+    name: 'Fire Minion',
+    hp: 65,
+    speed: 88,
+    armor: 0,
+    reward: 8,
+    damage: 2,
+    radius: 8,
+    color: '#fb923c',
+    outline: '#fde047',
+    burnSlowImmune: true,
+    traits: ['Summoned', 'Fire Immune']
+  },
+  magma_warden: {
+    id: 'magma_warden',
+    name: 'Magma Warden',
+    hp: 2100,
+    speed: 31,
+    armor: 0.5,
+    reward: 220,
+    damage: 30,
+    radius: 22,
+    color: '#c2410c',
+    outline: '#fdba74',
+    isBoss: true,
+    burnSlowImmune: true,
+    traits: ['Mini-Boss', 'Armored', 'Fire Immune']
+  },
+  molten_overlord: {
+    id: 'molten_overlord',
+    name: 'Molten Overlord',
+    hp: 12500,
+    speed: 24,
+    armor: 0.45,
+    reward: 800,
+    damage: 100,
+    radius: 28,
+    color: '#dc2626',
+    outline: '#fde047',
+    isBoss: true,
+    burnSlowImmune: true,
+    summonType: 'fire_imp',
+    summonInterval: 4.5,
+    summonCount: 2,
+    traits: ['Final Boss', 'Summoner', 'Fire Immune']
+  },
+
+  // Poison Mode
+  toxic_mutant: {
+    id: 'toxic_mutant',
+    name: 'Toxic Mutant',
+    hp: 95,
+    speed: 58,
+    armor: 0.12,
+    reward: 16,
+    damage: 4,
+    radius: 12,
+    color: '#84cc16',
+    outline: '#3f6212',
+    traits: ['Toxic']
+  },
+  acid_spitter: {
+    id: 'acid_spitter',
+    name: 'Acid Spitter',
+    hp: 120,
+    speed: 62,
+    armor: 0.1,
+    reward: 24,
+    damage: 5,
+    radius: 12,
+    color: '#a3e635',
+    outline: '#14532d',
+    rangeDebuffRadius: 120,
+    rangeDebuffInterval: 3.8,
+    traits: ['Range Debuff']
+  },
+  sludge_splitter: {
+    id: 'sludge_splitter',
+    name: 'Sludge Splitter',
+    hp: 190,
+    speed: 46,
+    armor: 0.15,
+    reward: 22,
+    damage: 6,
+    radius: 14.5,
+    color: '#22c55e',
+    outline: '#bef264',
+    splitInto: 'mini_slime',
+    splitCount: 2,
+    traits: ['Splitter']
+  },
+  mini_slime: {
+    id: 'mini_slime',
+    name: 'Mini-Slime',
+    hp: 58,
+    speed: 78,
+    armor: 0,
+    reward: 8,
+    damage: 2,
+    radius: 8.5,
+    color: '#4ade80',
+    outline: '#166534',
+    traits: ['Split Spawn']
+  },
+  venom_hulk: {
+    id: 'venom_hulk',
+    name: 'Venom Hulk',
+    hp: 3200,
+    speed: 30,
+    armor: 0.35,
+    reward: 280,
+    damage: 35,
+    radius: 23,
+    color: '#15803d',
+    outline: '#a3e635',
+    isBoss: true,
+    rangeDebuffRadius: 140,
+    rangeDebuffInterval: 5.0,
+    traits: ['Mini-Boss', 'Range Debuff']
+  },
+  plague_colossus: {
+    id: 'plague_colossus',
+    name: 'Plague Colossus',
+    hp: 28000,
+    speed: 22,
+    armor: 0.4,
+    reward: 1200,
+    damage: 100,
+    radius: 30,
+    color: '#3f6212',
+    outline: '#d9f99d',
+    isBoss: true,
+    splitInto: 'sludge_splitter',
+    splitCount: 3,
+    rangeDebuffRadius: 155,
+    rangeDebuffInterval: 4.5,
+    traits: ['Final Boss', 'Range Debuff', 'Splitter']
+  },
+
+  // Nightmare Abyss Mode
+  void_elite: {
+    id: 'void_elite',
+    name: 'Void-Armored Elite',
+    hp: 340,
+    speed: 48,
+    armor: 0.65,
+    reward: 32,
+    damage: 8,
+    radius: 14.5,
+    color: '#4c1d95',
+    outline: '#c084fc',
+    traits: ['Void Armor']
+  },
+  phase_stalker: {
+    id: 'phase_stalker',
+    name: 'Phase Stalker',
+    hp: 135,
+    speed: 112,
+    armor: 0.15,
+    reward: 25,
+    damage: 6,
+    radius: 10.5,
+    color: '#7c3aed',
+    outline: '#e9d5ff',
+    camo: true,
+    traits: ['Fast', 'Camo']
+  },
+  eldritch_husk: {
+    id: 'eldritch_husk',
+    name: 'Eldritch Husk',
+    hp: 380,
+    speed: 44,
+    armor: 0.25,
+    reward: 34,
+    damage: 8,
+    radius: 15,
+    color: '#581c87',
+    outline: '#f472b6',
+    regenPerSec: 18,
+    traits: ['Regen']
+  },
+  void_reaver: {
+    id: 'void_reaver',
+    name: 'Void Reaver',
+    hp: 5200,
+    speed: 33,
+    armor: 0.55,
+    reward: 360,
+    damage: 40,
+    radius: 24,
+    color: '#3b0764',
+    outline: '#e879f9',
+    isBoss: true,
+    regenPerSec: 45,
+    traits: ['Mini-Boss', 'Void Armor', 'Regen']
+  },
+  abyssal_sovereign: {
+    id: 'abyssal_sovereign',
+    name: 'Abyssal Sovereign',
+    hp: 48000,
+    speed: 22,
+    armor: 0.55,
+    reward: 1800,
+    damage: 100,
+    radius: 31,
+    color: '#1e1b4b',
+    outline: '#f0abfc',
+    isBoss: true,
+    regenPerSec: 120,
+    summonType: 'phase_stalker',
+    summonInterval: 5.5,
+    summonCount: 2,
+    traits: ['Final Boss', 'Void Armor', 'Regen', 'Summoner']
+  }
+};
+
+export const MODIFIER_POOL = [
+  {
+    id: 'atk_speed',
+    label: 'ATK SPD',
+    title: '+5% Attack Speed',
+    icon: '⚡',
+    type: 'buff',
+    stat: 'attackSpeed',
+    delta: 0.05,
+    desc: 'All towers fire 5% faster (stacks).'
+  },
+  {
+    id: 'atk_range',
+    label: 'ATK RNG',
+    title: '-5% Attack Range',
+    icon: '🎯',
+    type: 'debuff',
+    stat: 'attackRange',
+    delta: -0.05,
+    desc: 'All towers lose 5% range (stacks).'
+  },
+  {
+    id: 'atk_damage',
+    label: 'ATK DMG',
+    title: '+10% Attack Damage',
+    icon: '💥',
+    type: 'buff',
+    stat: 'attackDamage',
+    delta: 0.1,
+    desc: 'All towers deal 10% more damage (stacks).'
+  },
+  {
+    id: 'enemy_speed',
+    label: 'ENEMY SPD',
+    title: '+15% Enemy Speed',
+    icon: '💨',
+    type: 'debuff',
+    stat: 'enemySpeed',
+    delta: 0.15,
+    desc: 'All enemies move 15% faster (stacks).'
+  },
+  {
+    id: 'cash_kill',
+    label: 'KILL CASH',
+    title: '+10% Cash Per Kill',
+    icon: '💵',
+    type: 'buff',
+    stat: 'cashPerKill',
+    delta: 0.1,
+    desc: 'Earn 10% more cash per enemy kill (stacks).'
+  },
+  {
+    id: 'upgrade_cost',
+    label: 'UPG COST',
+    title: '-10% Upgrade Cost',
+    icon: '🔧',
+    type: 'buff',
+    stat: 'upgradeCost',
+    delta: -0.1,
+    desc: 'Tower upgrades cost 10% less cash (stacks).'
+  },
+  {
+    id: 'enemy_hp',
+    label: 'ENEMY HP',
+    title: '+15% Enemy HP',
+    icon: '🛡',
+    type: 'debuff',
+    stat: 'enemyHp',
+    delta: 0.15,
+    desc: 'All enemies spawn with 15% more HP (stacks).'
+  },
+  {
+    id: 'crit_chance',
+    label: 'CRIT',
+    title: '+8% Crit Chance',
+    icon: '✦',
+    type: 'buff',
+    stat: 'critChance',
+    delta: 0.08,
+    desc: 'Towers gain +8% chance for 1.75x critical hits (stacks).'
+  }
+];
+
+export function generateWaveDefinition(modeId, waveNum) {
+  const mode = DIFFICULTIES[modeId] || DIFFICULTIES.normal;
+  const total = mode.waves;
+  const progress = waveNum / total;
+  const hpMult = mode.hpScale * (1 + (waveNum - 1) * 0.145 + Math.pow(progress, 2.2) * 1.4);
+  const groups = [];
+
+  if (modeId === 'normal') {
+    const baseCount = Math.round(7 + waveNum * 1.3);
+    groups.push({ type: 'zombie', count: baseCount, interval: Math.max(0.28, 0.85 - waveNum * 0.025), hpMult });
+    if (waveNum >= 3) {
+      groups.push({ type: 'runner', count: Math.round(3 + waveNum * 0.75), interval: 0.45, delay: 1.5, hpMult });
+    }
+    if (waveNum >= 6) {
+      groups.push({ type: 'armored_brute', count: Math.round(1 + (waveNum - 5) * 0.45), interval: 1.3, delay: 2.5, hpMult });
+    }
+    if (waveNum === 10) {
+      groups.push({ type: 'iron_juggernaut', count: 1, interval: 1, delay: 3.5, hpMult: mode.hpScale });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'grave_titan', count: 1, interval: 1, delay: 4.0, hpMult: mode.hpScale });
+    }
+  } else if (modeId === 'molten') {
+    groups.push({ type: 'cinder_walker', count: Math.round(8 + waveNum * 1.2), interval: Math.max(0.26, 0.8 - waveNum * 0.02), hpMult });
+    if (waveNum >= 2) {
+      groups.push({ type: 'lava_hound', count: Math.round(4 + waveNum * 0.7), interval: 0.38, delay: 1.2, hpMult });
+    }
+    if (waveNum >= 5) {
+      groups.push({ type: 'obsidian_golem', count: Math.round(1 + (waveNum - 4) * 0.45), interval: 1.35, delay: 2.4, hpMult });
+    }
+    if (waveNum === 10 || waveNum === 20) {
+      groups.push({ type: 'magma_warden', count: waveNum === 20 ? 2 : 1, interval: 4.0, delay: 3.5, hpMult: mode.hpScale * (waveNum === 20 ? 1.35 : 1) });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'molten_overlord', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
+    }
+  } else if (modeId === 'poison') {
+    groups.push({ type: 'toxic_mutant', count: Math.round(8 + waveNum * 1.0), interval: Math.max(0.24, 0.78 - waveNum * 0.015), hpMult });
+    if (waveNum >= 4) {
+      groups.push({ type: 'acid_spitter', count: Math.round(2 + waveNum * 0.35), interval: 0.95, delay: 1.6, hpMult });
+    }
+    if (waveNum >= 7) {
+      groups.push({ type: 'sludge_splitter', count: Math.round(2 + (waveNum - 6) * 0.35), interval: 1.15, delay: 2.4, hpMult });
+    }
+    if (waveNum === 10 || waveNum === 20 || waveNum === 30) {
+      const mbScale = 1 + (waveNum / 10 - 1) * 0.65;
+      groups.push({ type: 'venom_hulk', count: waveNum === 30 ? 2 : 1, interval: 4.5, delay: 3.5, hpMult: mode.hpScale * mbScale });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'plague_colossus', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
+    }
+  } else {
+    // nightmare
+    groups.push({ type: 'void_elite', count: Math.round(5 + waveNum * 0.7), interval: Math.max(0.32, 0.9 - waveNum * 0.014), hpMult });
+    if (waveNum >= 3) {
+      groups.push({ type: 'phase_stalker', count: Math.round(4 + waveNum * 0.55), interval: 0.42, delay: 1.4, hpMult });
+    }
+    if (waveNum >= 6) {
+      groups.push({ type: 'eldritch_husk', count: Math.round(2 + (waveNum - 5) * 0.4), interval: 1.1, delay: 2.2, hpMult });
+    }
+    if (waveNum === 10 || waveNum === 20 || waveNum === 30 || waveNum === 40) {
+      const mbScale = 1 + (waveNum / 10 - 1) * 0.6;
+      groups.push({ type: 'void_reaver', count: waveNum >= 30 ? 2 : 1, interval: 4.5, delay: 3.5, hpMult: mode.hpScale * mbScale });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'abyssal_sovereign', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
+    }
+  }
+
+  return {
+    waveNum,
+    groups,
+    clearBonus: Math.round(65 + waveNum * 18 * (mode.hpScale * 0.85))
+  };
+}

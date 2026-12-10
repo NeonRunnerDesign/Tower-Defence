@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bastion Protocol — Tower Defense PWA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- ==================== MAIN MENU SCREEN ==================== -->
+  <div id="menu-screen" class="screen active">
+    <header class="menu-header">
+      <div class="brand">
+        <div class="brand-emblem">
+          <img src="./icons/icon-192.svg" alt="Bastion Protocol" width="38" height="38" />
+        </div>
+        <div>
+          <h1>BASTION PROTOCOL</h1>
+          <p class="subtitle">Tactical Tower Defense PWA</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="coin-pill" title="Meta-Coins used to unlock towers">
+          <span class="coin-dot"></span>
+          <span id="menu-coins">0</span>
+          <span class="coin-label">COINS</span>
+        </div>
+        <button id="menu-audio-btn" class="icon-btn" title="Toggle Audio">🔊</button>
+        <input id="menu-volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Master Volume" />
+      </div>
+    </header>
+
+    <main class="menu-body">
+      <!-- Primary Launch Banner -->
+      <section class="launch-panel">
+        <div class="launch-actions">
+          <button id="btn-resume-match" class="btn btn-resume hidden">
+            <span class="btn-title">▶ Resume Saved Match</span>
+            <span id="resume-match-meta" class="btn-sub"></span>
+          </button>
+          <button id="btn-new-game" class="btn btn-primary">
+            <span class="btn-title">⚔ New Game</span>
+            <span class="btn-sub">Choose Map &amp; Difficulty</span>
+          </button>
+        </div>
+        <p id="loadout-warning" class="loadout-warning hidden">Equip at least 1 tower in your loadout to deploy.</p>
+      </section>
+
+      <!-- 6-Slot Loadout Bar -->
+      <section class="panel loadout-section">
+        <div class="panel-header">
+          <h2>Active Loadout <span id="loadout-count" class="badge">2 / 6</span></h2>
+          <span class="panel-hint">Tap an equipped tower to remove it</span>
+        </div>
+        <div id="loadout-slots" class="loadout-grid"></div>
+      </section>
+
+      <!-- Armory / Shop & Inventory -->
+      <section class="panel armory-section">
+        <div class="panel-header">
+          <h2>Tower Armory &amp; Shop</h2>
+          <span class="panel-hint">Starter towers are permanently protected</span>
+        </div>
+        <div id="armory-grid" class="armory-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== NEW GAME SETUP MODAL ==================== -->
+  <div id="setup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="setup-title">Mission Briefing</h2>
+        <button id="btn-close-setup" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="setup-group">
+          <h3>1. Select Battlefield</h3>
+          <div id="map-selector-grid" class="selector-grid maps-grid"></div>
+        </div>
+        <div class="setup-group">
+          <h3>2. Select Difficulty Mode</h3>
+          <div id="difficulty-selector-grid" class="selector-grid diff-grid"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="setup-overwrite-note" class="warn-text hidden">Starting a new game will replace your saved match.</span>
+        <div class="modal-footer-btns">
+          <button id="btn-cancel-setup" class="btn btn-ghost">Cancel</button>
+          <button id="btn-start-match" class="btn btn-primary">Deploy Squad</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GAMEPLAY SCREEN ==================== -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD Bar -->
+    <div class="hud-top">
+      <div class="hud-stats">
+        <div class="hud-pill hud-lives" title="Base Integrity">
+          <span>❤</span><span id="hud-lives">100</span>
+        </div>
+        <div class="hud-pill hud-cash" title="In-Game Cash">
+          <span>$</span><span id="hud-cash">400</span>
+        </div>
+        <div class="hud-pill hud-wave" title="Current Wave">
+          <span id="hud-wave">W 0 / 20</span>
+        </div>
+        <div class="hud-pill hud-mode" id="hud-mode-badge">NORMAL</div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-speed" class="hud-btn" title="Game Speed">1x</button>
+        <button id="btn-autowave" class="hud-btn" title="Auto-Start Waves">Auto: OFF</button>
+        <button id="btn-pause" class="hud-btn" title="Pause">⏸</button>
+        <button id="game-audio-btn" class="hud-btn" title="Mute / Unmute">🔊</button>
+        <button id="btn-exit-menu" class="hud-btn hud-btn-danger" title="Save &amp; Exit to Menu">Menu</button>
+      </div>
+    </div>
+
+    <!-- Active Stacked 5-Wave Modifiers Strip -->
+    <div id="hud-modifiers" class="hud-modifiers hidden"></div>
+
+    <!-- Major Boss Health Bar (Pinned Top-Center) -->
+    <div id="boss-bar-container" class="boss-bar-container hidden">
+      <div class="boss-bar-header">
+        <span class="boss-skull">☠</span>
+        <span id="boss-name" class="boss-name">GRAVE TITAN</span>
+        <span id="boss-traits" class="boss-traits"></span>
+      </div>
+      <div class="boss-bar-track">
+        <div id="boss-bar-fill" class="boss-bar-fill" style="width: 100%"></div>
+        <span id="boss-hp-text" class="boss-hp-text">10,000 / 10,000</span>
+      </div>
+    </div>
+
+    <!-- Edge-of-Screen Tower DPS Counter Widget -->
+    <aside id="dps-widget" class="dps-widget hidden" aria-live="polite">
+      <div class="dps-widget-header">
+        <span class="dps-pulse"></span>
+        <span id="dps-tower-name">SCOUT</span>
+        <span id="dps-tower-tier" class="dps-tier-pill">LV 1</span>
+      </div>
+      <div class="dps-primary-grid">
+        <div class="dps-metric">
+          <span class="dps-label">THEO DPS</span>
+          <span id="dps-theoretical" class="dps-value accent">0.0</span>
+        </div>
+        <div class="dps-metric">
+          <span class="dps-label">LIVE DPS</span>
+          <span id="dps-actual" class="dps-value green">0.0</span>
+        </div>
+      </div>
+      <div class="dps-secondary-row">
+        <span>TOTAL DMG: <strong id="dps-total-dmg">0</strong></span>
+        <span>KILLS: <strong id="dps-kills">0</strong></span>
+      </div>
+      <div id="dps-stats-list" class="dps-stats-list"></div>
+    </aside>
+
+    <!-- Selected Tower Upgrade / Sell Inspector -->
+    <div id="tower-inspector" class="tower-inspector hidden">
+      <div class="inspector-left">
+        <div id="inspector-icon" class="inspector-icon"></div>
+        <div class="inspector-info">
+          <div class="inspector-title-row">
+            <h3 id="inspector-name">Scout</h3>
+            <span id="inspector-level" class="badge">Lv 1 / 4</span>
+          </div>
+          <p id="inspector-tier-name" class="inspector-tier-name">Service Sidearm</p>
+          <div class="inspector-controls-row">
+            <button id="btn-target-mode" class="btn-mini">Target: First</button>
+            <button id="btn-sell-tower" class="btn-mini btn-mini-danger">Sell ($120)</button>
+          </div>
+        </div>
+      </div>
+      <div class="inspector-right">
+        <button id="btn-upgrade-tower" class="btn-upgrade">
+          <div id="upgrade-next-icon" class="upgrade-next-icon"></div>
+          <div class="upgrade-text">
+            <span id="upgrade-next-name" class="upgrade-name">Upgrade</span>
+            <span id="upgrade-next-desc" class="upgrade-desc"></span>
+          </div>
+          <span id="upgrade-cost" class="upgrade-cost">$250</span>
+        </button>
+        <button id="btn-close-inspector" class="icon-btn inspector-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Bottom Placement Deck & Next Wave Trigger -->
+    <div class="hud-bottom">
+      <div id="placement-banner" class="placement-banner hidden">
+        <span id="placement-text">Tap valid ground to place Scout</span>
+        <button id="btn-cancel-place" class="btn-mini btn-mini-danger">Cancel</button>
+      </div>
+      <div class="hud-bottom-bar">
+        <div id="game-deck" class="game-deck"></div>
+        <button id="btn-next-wave" class="btn-wave">
+          <span id="btn-wave-label">START WAVE 1</span>
+          <span id="btn-wave-sub" class="btn-wave-sub">Ready</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Enemy Inspection Tooltip -->
+    <div id="enemy-tooltip" class="enemy-tooltip hidden">
+      <div class="tooltip-header">
+        <span id="tooltip-name" class="tooltip-name">Zombie</span>
+        <span id="tooltip-hp" class="tooltip-hp">100 / 100</span>
+      </div>
+      <div class="tooltip-bar-track">
+        <div id="tooltip-bar-fill" class="tooltip-bar-fill"></div>
+      </div>
+      <div id="tooltip-traits" class="tooltip-traits"></div>
+    </div>
+
+    <!-- 5-Wave Modifier Roulette Overlay -->
+    <div id="roulette-overlay" class="roulette-overlay hidden">
+      <div class="roulette-card">
+        <div class="roulette-kicker">5-WAVE ANOMALY PROTOCOL</div>
+        <h2 id="roulette-title">MODIFIER ROULETTE</h2>
+        <div id="roulette-slot" class="roulette-slot">
+          <span id="roulette-icon" class="roulette-icon">⚡</span>
+          <span id="roulette-text" class="roulette-text">Spinning...</span>
+        </div>
+        <p id="roulette-desc" class="roulette-desc">Permanent stacking modifier for this match</p>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="modal-backdrop hidden">
+      <div class="modal-card modal-compact">
+        <h2>Game Paused</h2>
+        <p class="muted">Match progress is automatically saved at the end of every wave and when exiting.</p>
+        <div class="pause-actions">
+          <button id="btn-resume-pause" class="btn btn-primary">Resume</button>
+          <button id="btn-save-exit" class="btn btn-ghost">Save &amp; Return to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match End Modal (Victory / Defeat) -->
+    <div id="result-modal" class="modal-backdrop hidden">
+      <div class="modal-card modal-compact">
+        <div id="result-banner" class="result-banner">VICTORY</div>
+        <h2 id="result-title">Sector Secured</h2>
+        <div class="result-stats">
+          <div class="result-row"><span>Mode</span><strong id="result-mode">Normal</strong></div>
+          <div class="result-row"><span>Waves Cleared</span><strong id="result-waves">20 / 20</strong></div>
+          <div class="result-row"><span>Enemies Eliminated</span><strong id="result-kills">0</strong></div>
+          <div class="result-row highlight"><span>Meta-Coins Earned</span><strong id="result-coins">+250</strong></div>
+        </div>
+        <div class="pause-actions">
+          <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+          <button id="btn-result-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
