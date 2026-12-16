@@ -1,9 +1,13 @@
-const CACHE_NAME = 'bastion-td-v1.1.0';
+const CACHE_NAME = 'bastion-td-v1.1.1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './apple-touch-icon.png',
   './css/styles.css',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './icons/icon-maskable.svg',

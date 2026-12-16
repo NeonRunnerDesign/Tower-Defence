@@ -1,7 +1,7 @@
 {
   "name": "Bastion Protocol — Tower Defense",
   "short_name": "Bastion TD",
-  "description": "Mobile-friendly procedural Tower Defense PWA with 8 multi-tier towers, 4 difficulty modes, stacking 5-wave modifiers, and synthesized Web Audio.",
+  "description": "Mobile-friendly procedural Tower Defense PWA with 8 multi-tier towers, 8 difficulty modes, stacking 5-wave modifiers, and synthesized Web Audio.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,6 +10,24 @@
   "theme_color": "#0f172a",
   "categories": ["games", "strategy"],
   "icons": [
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "./icons/icon-192.svg",
       "sizes": "192x192",
