@@ -98,6 +98,9 @@ function syncAudioControls() {
 function toggleMute() {
   profile.muted = !profile.muted;
   sound.setMuted(profile.muted);
+  if (!profile.muted) {
+    sound.playCoinChime(false);
+  }
   saveProfile(profile);
   syncAudioControls();
 }

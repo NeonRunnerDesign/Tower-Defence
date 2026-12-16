@@ -10,36 +10,136 @@ export class SoundEngine {
     this.muted = muted;
     this.volume = volume;
     this.lastPlayed = new Map();
+    this._htmlAudioPrimer = null;
+    this._htmlAudioPrimed = false;
     this._bindUnlock();
   }
 
+  _configureAudioSession() {
+    // iOS 17+ AudioSession API: 'playback' allows Web Audio to play even when the
+    // physical iPhone Ring/Silent switch is set to Silent Mode.
+    try {
+      if (typeof navigator !== 'undefined' && navigator.audioSession) {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch {
+      // Ignore on browsers that do not support navigator.audioSession
+    }
+  }
+
+  _primeHtmlAudioForIOS() {
+    if (this._htmlAudioPrimed || this.muted) return;
+    try {
+      if (!this._htmlAudioPrimer) {
+        // Build a 0.1s 8kHz 16-bit mono silent PCM WAV in memory (zero external files)
+        const sampleRate = 8000;
+        const numSamples = 800;
+        const dataSize = numSamples * 2;
+        const buf = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buf);
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        const blob = new Blob([buf], { type: 'audio/wav' });
+        const audio = new Audio(URL.createObjectURL(blob));
+        audio.setAttribute('playsinline', '');
+        audio.volume = 0.01;
+        this._htmlAudioPrimer = audio;
+      }
+      const p = this._htmlAudioPrimer.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          this._htmlAudioPrimed = true;
+        }).catch(() => {});
+      } else {
+        this._htmlAudioPrimed = true;
+      }
+    } catch {
+      // Ignore fallback errors
+    }
+  }
+
   _bindUnlock() {
+    // Keep listeners active permanently so iOS 'interrupted' state (after lock screen,
+    // app switch, or notification) automatically recovers on the very next tap.
+    // Note: iOS WebKit requires touchend / pointerup / click (not just touchstart/pointerdown)
+    // as valid user-activation gestures to unlock AudioContext.
     const unlockHandler = () => {
-      this.unlock();
-      if (this.ctx && this.ctx.state === 'running') {
-        window.removeEventListener('pointerdown', unlockHandler);
-        window.removeEventListener('keydown', unlockHandler);
-        window.removeEventListener('touchstart', unlockHandler);
+      if (!this.ctx || this.ctx.state !== 'running' || !this._htmlAudioPrimed) {
+        this.unlock();
       }
     };
-    window.addEventListener('pointerdown', unlockHandler, { passive: true });
-    window.addEventListener('keydown', unlockHandler, { passive: true });
-    window.addEventListener('touchstart', unlockHandler, { passive: true });
+
+    const events = ['touchend', 'pointerup', 'click', 'keydown', 'touchstart', 'pointerdown'];
+    for (const evt of events) {
+      window.addEventListener(evt, unlockHandler, { passive: true, capture: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && this.ctx && this.ctx.state !== 'running') {
+        this._htmlAudioPrimed = false;
+        this._configureAudioSession();
+        this.ctx.resume().catch(() => {});
+      }
+    });
   }
 
   unlock() {
-    if (!this.ctx) {
+    this._configureAudioSession();
+
+    if (!this.ctx || this.ctx.state === 'closed') {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.muted ? 0 : this.volume;
+      this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime);
       this.masterGain.connect(this.ctx.destination);
       this._createNoiseBuffer();
+
+      this.ctx.onstatechange = () => {
+        if (this.ctx && this.ctx.state === 'running' && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(
+            this.muted ? 0 : this.volume,
+            this.ctx.currentTime,
+            0.015
+          );
+        } else if (this.ctx && this.ctx.state === 'interrupted') {
+          this._htmlAudioPrimed = false;
+        }
+      };
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
+
+    // Resume from both 'suspended' AND iOS-specific 'interrupted' states
+    if (this.ctx && this.ctx.state !== 'running') {
       this.ctx.resume().catch(() => {});
+
+      // Play a 1-frame silent buffer directly inside the user gesture to wake iOS CoreAudio
+      try {
+        const silentBuf = this.ctx.createBuffer(1, 1, this.ctx.sampleRate || 44100);
+        const src = this.ctx.createBufferSource();
+        src.buffer = silentBuf;
+        src.connect(this.ctx.destination);
+        src.start(0);
+      } catch {
+        // Ignore
+      }
     }
+
+    this._primeHtmlAudioForIOS();
   }
 
   _createNoiseBuffer() {
@@ -56,6 +156,9 @@ export class SoundEngine {
 
   setMuted(muted) {
     this.muted = Boolean(muted);
+    if (!this.muted) {
+      this.unlock();
+    }
     if (this.masterGain && this.ctx) {
       this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.015);
     }
@@ -63,6 +166,9 @@ export class SoundEngine {
 
   setVolume(volume) {
     this.volume = Math.max(0, Math.min(1, volume));
+    if (this.volume > 0) {
+      this.unlock();
+    }
     if (this.masterGain && this.ctx && !this.muted) {
       this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.015);
     }
@@ -70,8 +176,14 @@ export class SoundEngine {
 
   _canPlay(key, minGapMs) {
     if (this.muted) return false;
-    if (!this.ctx) this.unlock();
-    if (!this.ctx || this.ctx.state !== 'running') return false;
+    if (!this.ctx || this.ctx.state === 'closed') this.unlock();
+    if (!this.ctx || !this.masterGain) return false;
+    if (this.ctx.state !== 'running') {
+      // Trigger resume (handles 'suspended' and iOS 'interrupted') and still schedule
+      // the sound so synchronous tap sounds play immediately as the audio thread wakes.
+      this._configureAudioSession();
+      this.ctx.resume().catch(() => {});
+    }
     const now = performance.now();
     const prev = this.lastPlayed.get(key) || 0;
     if (now - prev < minGapMs) return false;
