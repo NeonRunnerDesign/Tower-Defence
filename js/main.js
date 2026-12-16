@@ -3,6 +3,7 @@ import {
   DIFFICULTY_LIST,
   MAPS,
   MAX_LOADOUT_SLOTS,
+  MAX_TOWER_LEVEL,
   MODIFIER_POOL,
   TOWERS,
   TOWER_LIST
@@ -24,7 +25,7 @@ let profile = loadProfile();
 const sound = new SoundEngine({ muted: profile.muted, volume: profile.volume });
 
 let selectedMapId = MAPS[0].id;
-let selectedModeId = DIFFICULTY_LIST[0].id;
+let selectedModeId = 'normal';
 let lastMatchConfig = { mapId: MAPS[0].id, modeId: 'normal' };
 let toastTimer = null;
 let lastFrameTime = 0;
@@ -420,7 +421,7 @@ function updateSelectedTowerUI() {
   inspector.classList.remove('hidden');
   $('inspector-icon').innerHTML = getTowerTierIconSVG(tower.typeId, tower.tier);
   $('inspector-name').textContent = def.name;
-  $('inspector-level').textContent = `Lv ${tower.tier + 1} / 4`;
+  $('inspector-level').textContent = `Lv ${tower.tier} / ${MAX_TOWER_LEVEL}`;
   $('inspector-tier-name').textContent = stats.tierDef.name;
 
   const modeLabel = tower.targetMode.charAt(0).toUpperCase() + tower.targetMode.slice(1);
@@ -428,9 +429,9 @@ function updateSelectedTowerUI() {
   $('btn-sell-tower').textContent = `Sell ($${Math.round(tower.totalSpent * 0.7)})`;
 
   const upgBtn = $('btn-upgrade-tower');
-  if (tower.tier >= 3 || nextCost === null) {
+  if (tower.tier >= MAX_TOWER_LEVEL || nextCost === null) {
     upgBtn.disabled = true;
-    $('upgrade-next-icon').innerHTML = getTowerTierIconSVG(tower.typeId, 3);
+    $('upgrade-next-icon').innerHTML = getTowerTierIconSVG(tower.typeId, MAX_TOWER_LEVEL);
     $('upgrade-next-name').textContent = 'MAX LEVEL';
     $('upgrade-next-desc').textContent = 'Final tier unlocked';
     $('upgrade-cost').textContent = 'MAX';
@@ -438,7 +439,7 @@ function updateSelectedTowerUI() {
     const nextTier = def.tiers[tower.tier + 1];
     upgBtn.disabled = engine.cash < nextCost;
     $('upgrade-next-icon').innerHTML = getTowerTierIconSVG(tower.typeId, tower.tier + 1);
-    $('upgrade-next-name').textContent = `Lv ${tower.tier + 2}: ${nextTier.name}`;
+    $('upgrade-next-name').textContent = `Lv ${tower.tier + 1}: ${nextTier.name}`;
     $('upgrade-next-desc').textContent = nextTier.desc;
     $('upgrade-cost').textContent = `$${nextCost}`;
   }
@@ -446,7 +447,7 @@ function updateSelectedTowerUI() {
   // Edge-of-Screen Tower DPS Counter Widget
   dpsWidget.classList.remove('hidden');
   $('dps-tower-name').textContent = def.name.toUpperCase();
-  $('dps-tower-tier').textContent = `LV ${tower.tier + 1}`;
+  $('dps-tower-tier').textContent = `LV ${tower.tier}`;
   $('dps-theoretical').textContent = stats.theoreticalDps.toFixed(1);
   $('dps-actual').textContent = stats.actualDps.toFixed(1);
   $('dps-total-dmg').textContent = fmtNum(stats.totalDamage);
@@ -459,11 +460,12 @@ function updateSelectedTowerUI() {
 
   $('dps-stats-list').innerHTML = `
     <div class="dps-stat-line"><span>Damage</span><strong class="${dmgClass}">${stats.damage.toFixed(1)}</strong></div>
-    <div class="dps-stat-line"><span>Fire Rate</span><strong class="${spdClass}">${stats.fireRate.toFixed(2)}/s</strong></div>
+    <div class="dps-stat-line"><span>Fire Rate</span><strong class="${spdClass}">${stats.attackInterval.toFixed(2)}s</strong></div>
     <div class="dps-stat-line"><span>Range</span><strong class="${rngClass}">${Math.round(stats.range)}${stats.rangeDebuffed ? ' (Acid!)' : ''}</strong></div>
     <div class="dps-stat-line"><span>Crit Chance</span><strong class="${critClass}">${Math.round(stats.critChance * 100)}%</strong></div>
     <div class="dps-stat-line"><span>Armor Pierce</span><strong>${Math.round(stats.armorPierce * 100)}%</strong></div>
     <div class="dps-stat-line"><span>Camo Vision</span><strong>${stats.camoDetect ? 'YES' : 'NO'}</strong></div>
+    <div class="dps-stat-line"><span>Total Spent</span><strong>$${fmtNum(stats.totalSpent)}</strong></div>
   `;
 }
 

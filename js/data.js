@@ -2,6 +2,7 @@
 export const WORLD_WIDTH = 1000;
 export const WORLD_HEIGHT = 600;
 export const MAX_LOADOUT_SLOTS = 6;
+export const MAX_TOWER_LEVEL = 4;
 
 export const TOWERS = {
   scout: {
@@ -54,6 +55,16 @@ export const TOWERS = {
         armorPierce: 0.45,
         camoDetect: true,
         desc: 'Overclocked pulse rounds + aura'
+      },
+      {
+        name: 'Vanguard Hyper-Carbine',
+        upgradeCost: 1350,
+        damage: 68,
+        range: 235,
+        fireRate: 6.2,
+        armorPierce: 0.65,
+        camoDetect: true,
+        desc: 'Apex hyper-burst rounds + radiant aura'
       }
     ]
   },
@@ -108,6 +119,16 @@ export const TOWERS = {
         armorPierce: 1.0,
         camoDetect: true,
         desc: '100% armor ignore & lethal crits'
+      },
+      {
+        name: 'Apex Orbital Marksman',
+        upgradeCost: 2250,
+        damage: 470,
+        range: 480,
+        fireRate: 1.55,
+        armorPierce: 1.0,
+        camoDetect: true,
+        desc: 'Extreme range hyper-precision executioner'
       }
     ]
   },
@@ -178,6 +199,20 @@ export const TOWERS = {
         armorPierce: 0.5,
         camoDetect: true,
         desc: 'Massive AoE freeze nova bursts'
+      },
+      {
+        name: 'Eternal Glacier Monarch',
+        upgradeCost: 2300,
+        damage: 132,
+        range: 255,
+        fireRate: 2.65,
+        slowAmount: 0.68,
+        slowDuration: 4.8,
+        freezeBurstRadius: 140,
+        freezeDuration: 1.5,
+        armorPierce: 0.7,
+        camoDetect: true,
+        desc: 'Colossal cryogenic shatterstorms'
       }
     ]
   },
@@ -248,6 +283,20 @@ export const TOWERS = {
         armorPierce: 0.75,
         camoDetect: true,
         desc: '4 clusters + burning napalm zone'
+      },
+      {
+        name: 'Cataclysm Orbital Mortar',
+        upgradeCost: 2900,
+        damage: 310,
+        range: 375,
+        fireRate: 1.05,
+        splashRadius: 135,
+        clusterCount: 6,
+        napalmDps: 68,
+        napalmDuration: 5.5,
+        armorPierce: 0.9,
+        camoDetect: true,
+        desc: '6 clusters + blazing hellfire crater'
       }
     ]
   },
@@ -322,6 +371,21 @@ export const TOWERS = {
         armorPierce: 0.75,
         camoDetect: true,
         desc: 'Ultra-wide blue-white inferno'
+      },
+      {
+        name: 'Supernova Plasma Core',
+        upgradeCost: 3100,
+        damage: 64,
+        range: 215,
+        fireRate: 8.4,
+        burnDps: 72,
+        burnDuration: 6.0,
+        burnMaxStacks: 10,
+        coneAngle: 1.05,
+        blueFlame: true,
+        armorPierce: 0.95,
+        camoDetect: true,
+        desc: '10-stack starfire cone melts bosses'
       }
     ]
   },
@@ -388,6 +452,19 @@ export const TOWERS = {
         armorPierce: 0.85,
         camoDetect: true,
         desc: 'Overcharged 4-chain stun storm'
+      },
+      {
+        name: 'Zeus Singularity Spire',
+        upgradeCost: 3700,
+        damage: 260,
+        range: 265,
+        fireRate: 2.55,
+        chainCount: 6,
+        chainRange: 190,
+        stunDuration: 1.25,
+        armorPierce: 1.0,
+        camoDetect: true,
+        desc: '6-target arcs with 100% armor shred'
       }
     ]
   },
@@ -450,6 +527,18 @@ export const TOWERS = {
         armorPierce: 0.75,
         camoDetect: true,
         desc: 'Maximum sustained DPS overdrive'
+      },
+      {
+        name: 'Omega Hyper-Vulcan',
+        upgradeCost: 4800,
+        damage: 122,
+        range: 280,
+        fireRate: 14.5,
+        barrelCount: 4,
+        heatGlow: true,
+        armorPierce: 0.95,
+        camoDetect: true,
+        desc: 'Blistering thermal-core bullet storm'
       }
     ]
   },
@@ -516,6 +605,19 @@ export const TOWERS = {
         armorPierce: 1.0,
         camoDetect: true,
         desc: 'Pierces 10 enemies with plasma beam'
+      },
+      {
+        name: 'Aegis Starbreaker Cannon',
+        upgradeCost: 6200,
+        damage: 1750,
+        range: 540,
+        fireRate: 0.8,
+        pierceCount: 14,
+        beamWidth: 15,
+        railRings: 5,
+        armorPierce: 1.0,
+        camoDetect: true,
+        desc: 'Map-spanning beam pierces 14 targets'
       }
     ]
   }
@@ -627,10 +729,168 @@ export const MAPS = [
       { type: 'crate', x: 710, y: 110, r: 18 },
       { type: 'crate', x: 460, y: 490, r: 18 }
     ]
+  },
+  {
+    id: 'frozen',
+    name: 'Frozen Canyon',
+    subtitle: 'Glacial twin hairpins framed by jagged ice crystals',
+    theme: {
+      bg: '#102130',
+      bgAccent: '#162d42',
+      pathOuter: '#3b5c78',
+      pathInner: '#6389a8',
+      pathLine: 'rgba(224,242,254,0.28)',
+      decorColor: '#38bdf8',
+      accentGlow: '#7dd3fc'
+    },
+    pathWidth: 46,
+    waypoints: [
+      { x: -20, y: 475 },
+      { x: 210, y: 475 },
+      { x: 210, y: 120 },
+      { x: 430, y: 120 },
+      { x: 430, y: 315 },
+      { x: 640, y: 315 },
+      { x: 640, y: 115 },
+      { x: 860, y: 115 },
+      { x: 860, y: 475 },
+      { x: 1020, y: 475 }
+    ],
+    scenery: [
+      { type: 'ice', x: 105, y: 240, r: 24 },
+      { type: 'ice', x: 320, y: 340, r: 26 },
+      { type: 'ice', x: 535, y: 195, r: 22 },
+      { type: 'ice', x: 750, y: 310, r: 28 },
+      { type: 'rock', x: 535, y: 465, r: 22 },
+      { type: 'ice', x: 935, y: 260, r: 20 }
+    ]
+  },
+  {
+    id: 'desert',
+    name: 'Sunscorched Dunes',
+    subtitle: 'Winding desert oasis with a central coil killbox',
+    theme: {
+      bg: '#382919',
+      bgAccent: '#473420',
+      pathOuter: '#785a3a',
+      pathInner: '#a17d54',
+      pathLine: 'rgba(254,243,199,0.2)',
+      decorColor: '#d97706',
+      accentGlow: '#fbbf24'
+    },
+    pathWidth: 46,
+    waypoints: [
+      { x: -20, y: 100 },
+      { x: 840, y: 100 },
+      { x: 840, y: 500 },
+      { x: 165, y: 500 },
+      { x: 165, y: 225 },
+      { x: 675, y: 225 },
+      { x: 675, y: 375 },
+      { x: 365, y: 375 },
+      { x: 365, y: 620 }
+    ],
+    scenery: [
+      { type: 'oasis', x: 520, y: 300, r: 28 },
+      { type: 'pillar', x: 90, y: 300, r: 20 },
+      { type: 'pillar', x: 920, y: 295, r: 22 },
+      { type: 'rock', x: 90, y: 460, r: 18 },
+      { type: 'pillar', x: 920, y: 470, r: 19 }
+    ]
+  },
+  {
+    id: 'cyber',
+    name: 'Neon Cybergrid',
+    subtitle: 'Circuit-board lanes with razor-sharp geometric bends',
+    theme: {
+      bg: '#0c1021',
+      bgAccent: '#141b38',
+      pathOuter: '#1e2952',
+      pathInner: '#2a3a70',
+      pathLine: 'rgba(56,189,248,0.35)',
+      decorColor: '#38bdf8',
+      accentGlow: '#38bdf8'
+    },
+    pathWidth: 44,
+    waypoints: [
+      { x: -20, y: 290 },
+      { x: 150, y: 290 },
+      { x: 250, y: 120 },
+      { x: 470, y: 120 },
+      { x: 380, y: 475 },
+      { x: 620, y: 475 },
+      { x: 540, y: 120 },
+      { x: 780, y: 120 },
+      { x: 870, y: 310 },
+      { x: 1020, y: 310 }
+    ],
+    scenery: [
+      { type: 'node', x: 130, y: 135, r: 20 },
+      { type: 'node', x: 180, y: 460, r: 22 },
+      { type: 'node', x: 745, y: 315, r: 24 },
+      { type: 'node', x: 895, y: 135, r: 20 },
+      { type: 'node', x: 865, y: 485, r: 22 }
+    ]
+  },
+  {
+    id: 'abyss',
+    name: 'Abyssal Rift',
+    subtitle: 'Short, punishing void gauntlet for veteran commanders',
+    theme: {
+      bg: '#130b1f',
+      bgAccent: '#1d1130',
+      pathOuter: '#351b54',
+      pathInner: '#4b2778',
+      pathLine: 'rgba(232,121,249,0.28)',
+      decorColor: '#c084fc',
+      accentGlow: '#e879f9'
+    },
+    pathWidth: 46,
+    waypoints: [
+      { x: -20, y: 150 },
+      { x: 310, y: 150 },
+      { x: 310, y: 440 },
+      { x: 685, y: 440 },
+      { x: 685, y: 165 },
+      { x: 1020, y: 165 }
+    ],
+    scenery: [
+      { type: 'rift', x: 155, y: 365, r: 30 },
+      { type: 'rift', x: 500, y: 240, r: 34 },
+      { type: 'rift', x: 845, y: 360, r: 30 },
+      { type: 'rock', x: 500, y: 100, r: 20 },
+      { type: 'rock', x: 145, y: 495, r: 18 }
+    ]
   }
 ];
 
 export const DIFFICULTIES = {
+  casual: {
+    id: 'casual',
+    name: 'Casual Mode',
+    waves: 12,
+    rewardMin: 80,
+    rewardMax: 120,
+    startCash: 600,
+    lives: 150,
+    hpScale: 0.65,
+    color: '#38bdf8',
+    bossName: 'Rotting Brute',
+    summary: 'Beginner-friendly 12-wave skirmish with extra cash, lives, and gentler foes.'
+  },
+  easy: {
+    id: 'easy',
+    name: 'Easy Mode',
+    waves: 15,
+    rewardMin: 130,
+    rewardMax: 180,
+    startCash: 525,
+    lives: 125,
+    hpScale: 0.82,
+    color: '#4ade80',
+    bossName: 'Scrap Golem',
+    summary: 'Relaxed 15-wave training run with light armor & Wave 15 Scrap Golem.'
+  },
   normal: {
     id: 'normal',
     name: 'Normal Mode',
@@ -682,6 +942,32 @@ export const DIFFICULTIES = {
     color: '#a855f7',
     bossName: 'Abyssal Sovereign',
     summary: 'Void-armored elites, Camo Phase Stalkers, regenerating Husks & Wave 45 Boss.'
+  },
+  frostbite: {
+    id: 'frostbite',
+    name: 'Permafrost Siege',
+    waves: 50,
+    rewardMin: 2400,
+    rewardMax: 2900,
+    startCash: 750,
+    lives: 100,
+    hpScale: 2.05,
+    color: '#67e8f9',
+    bossName: 'Absolute Monarch',
+    summary: 'Brutal 50-wave cryo assault with Camo Frost Wraiths, armored Behemoths & summoning Boss.'
+  },
+  apocalypse: {
+    id: 'apocalypse',
+    name: 'Omega Apocalypse',
+    waves: 60,
+    rewardMin: 3500,
+    rewardMax: 4200,
+    startCash: 850,
+    lives: 75,
+    hpScale: 2.45,
+    color: '#f43f5e',
+    bossName: 'Omega Singularity',
+    summary: 'Ultimate 60-wave endgame: regenerating Juggernauts, Quantum Stalkers, Splitters & Wave 60 Boss.'
   }
 };
 
@@ -1014,6 +1300,199 @@ export const ENEMY_TYPES = {
     summonInterval: 5.5,
     summonCount: 2,
     traits: ['Final Boss', 'Void Armor', 'Regen', 'Summoner']
+  },
+
+  // Beginner Modes (Casual & Easy)
+  rotting_brute: {
+    id: 'rotting_brute',
+    name: 'Rotting Brute',
+    hp: 1400,
+    speed: 28,
+    armor: 0.15,
+    reward: 240,
+    damage: 40,
+    radius: 22,
+    color: '#4d7c0f',
+    outline: '#d9f99d',
+    isBoss: true,
+    traits: ['Final Boss']
+  },
+  scrap_golem: {
+    id: 'scrap_golem',
+    name: 'Scrap Golem',
+    hp: 2600,
+    speed: 26,
+    armor: 0.28,
+    reward: 350,
+    damage: 55,
+    radius: 24,
+    color: '#64748b',
+    outline: '#cbd5e1',
+    isBoss: true,
+    traits: ['Final Boss', 'Armored']
+  },
+
+  // Permafrost Siege Mode
+  glacier_ravager: {
+    id: 'glacier_ravager',
+    name: 'Glacier Ravager',
+    hp: 420,
+    speed: 50,
+    armor: 0.55,
+    reward: 35,
+    damage: 9,
+    radius: 15,
+    color: '#0284c7',
+    outline: '#bae6fd',
+    traits: ['Cryo Armor']
+  },
+  frost_wraith: {
+    id: 'frost_wraith',
+    name: 'Frost Wraith',
+    hp: 175,
+    speed: 116,
+    armor: 0.2,
+    reward: 28,
+    damage: 7,
+    radius: 11,
+    color: '#38bdf8',
+    outline: '#ecfeff',
+    camo: true,
+    traits: ['Fast', 'Camo']
+  },
+  cryo_behemoth: {
+    id: 'cryo_behemoth',
+    name: 'Cryo Behemoth',
+    hp: 650,
+    speed: 36,
+    armor: 0.68,
+    reward: 46,
+    damage: 12,
+    radius: 17,
+    color: '#0369a1',
+    outline: '#7dd3fc',
+    rangeDebuffRadius: 130,
+    rangeDebuffInterval: 4.5,
+    traits: ['Heavy Armor', 'Range Debuff']
+  },
+  glacial_sentinel: {
+    id: 'glacial_sentinel',
+    name: 'Glacial Sentinel',
+    hp: 7800,
+    speed: 30,
+    armor: 0.6,
+    reward: 460,
+    damage: 45,
+    radius: 25,
+    color: '#075985',
+    outline: '#e0f2fe',
+    isBoss: true,
+    regenPerSec: 65,
+    traits: ['Mini-Boss', 'Cryo Armor', 'Regen']
+  },
+  absolute_monarch: {
+    id: 'absolute_monarch',
+    name: 'Absolute Monarch',
+    hp: 76000,
+    speed: 21,
+    armor: 0.62,
+    reward: 2400,
+    damage: 100,
+    radius: 32,
+    color: '#0c4a6e',
+    outline: '#67e8f9',
+    isBoss: true,
+    regenPerSec: 180,
+    summonType: 'frost_wraith',
+    summonInterval: 5.0,
+    summonCount: 2,
+    rangeDebuffRadius: 165,
+    rangeDebuffInterval: 5.2,
+    traits: ['Final Boss', 'Cryo Armor', 'Regen', 'Summoner', 'Range Debuff']
+  },
+
+  // Omega Apocalypse Mode
+  omega_juggernaut: {
+    id: 'omega_juggernaut',
+    name: 'Omega Juggernaut',
+    hp: 720,
+    speed: 46,
+    armor: 0.72,
+    reward: 48,
+    damage: 12,
+    radius: 16.5,
+    color: '#9f1239',
+    outline: '#fda4af',
+    regenPerSec: 32,
+    traits: ['Heavy Armor', 'Regen']
+  },
+  quantum_stalker: {
+    id: 'quantum_stalker',
+    name: 'Quantum Stalker',
+    hp: 240,
+    speed: 128,
+    armor: 0.25,
+    reward: 36,
+    damage: 8,
+    radius: 11,
+    color: '#e11d48',
+    outline: '#fef08a',
+    camo: true,
+    traits: ['Ultra-Fast', 'Camo']
+  },
+  solar_splitter: {
+    id: 'solar_splitter',
+    name: 'Solar Splitter',
+    hp: 490,
+    speed: 52,
+    armor: 0.35,
+    reward: 40,
+    damage: 10,
+    radius: 15.5,
+    color: '#ea580c',
+    outline: '#fde047',
+    burnSlowImmune: true,
+    splitInto: 'quantum_stalker',
+    splitCount: 2,
+    traits: ['Fire Immune', 'Splitter']
+  },
+  omega_harbinger: {
+    id: 'omega_harbinger',
+    name: 'Omega Harbinger',
+    hp: 11500,
+    speed: 31,
+    armor: 0.65,
+    reward: 600,
+    damage: 50,
+    radius: 26,
+    color: '#881337',
+    outline: '#fb7185',
+    isBoss: true,
+    regenPerSec: 110,
+    rangeDebuffRadius: 150,
+    rangeDebuffInterval: 4.8,
+    traits: ['Mini-Boss', 'Heavy Armor', 'Regen', 'Range Debuff']
+  },
+  omega_singularity: {
+    id: 'omega_singularity',
+    name: 'Omega Singularity',
+    hp: 135000,
+    speed: 20,
+    armor: 0.68,
+    reward: 3500,
+    damage: 100,
+    radius: 34,
+    color: '#4c0519',
+    outline: '#fde047',
+    isBoss: true,
+    burnSlowImmune: true,
+    regenPerSec: 320,
+    summonType: 'quantum_stalker',
+    summonInterval: 4.5,
+    summonCount: 3,
+    rangeDebuffRadius: 175,
+    rangeDebuffInterval: 4.8,
+    traits: ['Final Boss', 'Heavy Armor', 'Regen', 'Summoner', 'Range Debuff', 'Fire Immune']
   }
 };
 
@@ -1107,7 +1586,28 @@ export function generateWaveDefinition(modeId, waveNum) {
   const hpMult = mode.hpScale * (1 + (waveNum - 1) * 0.145 + Math.pow(progress, 2.2) * 1.4);
   const groups = [];
 
-  if (modeId === 'normal') {
+  if (modeId === 'casual') {
+    const baseCount = Math.round(5 + waveNum * 1.0);
+    groups.push({ type: 'zombie', count: baseCount, interval: Math.max(0.45, 1.05 - waveNum * 0.03), hpMult });
+    if (waveNum >= 4) {
+      groups.push({ type: 'runner', count: Math.round(2 + waveNum * 0.5), interval: 0.65, delay: 2.0, hpMult });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'rotting_brute', count: 1, interval: 1, delay: 3.5, hpMult: mode.hpScale });
+    }
+  } else if (modeId === 'easy') {
+    const baseCount = Math.round(6 + waveNum * 1.15);
+    groups.push({ type: 'zombie', count: baseCount, interval: Math.max(0.36, 0.95 - waveNum * 0.025), hpMult });
+    if (waveNum >= 3) {
+      groups.push({ type: 'runner', count: Math.round(2 + waveNum * 0.6), interval: 0.55, delay: 1.8, hpMult });
+    }
+    if (waveNum >= 8) {
+      groups.push({ type: 'armored_brute', count: Math.round(1 + (waveNum - 7) * 0.35), interval: 1.5, delay: 2.8, hpMult });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'scrap_golem', count: 1, interval: 1, delay: 3.8, hpMult: mode.hpScale });
+    }
+  } else if (modeId === 'normal') {
     const baseCount = Math.round(7 + waveNum * 1.3);
     groups.push({ type: 'zombie', count: baseCount, interval: Math.max(0.28, 0.85 - waveNum * 0.025), hpMult });
     if (waveNum >= 3) {
@@ -1151,8 +1651,7 @@ export function generateWaveDefinition(modeId, waveNum) {
     if (waveNum === total) {
       groups.push({ type: 'plague_colossus', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
     }
-  } else {
-    // nightmare
+  } else if (modeId === 'nightmare') {
     groups.push({ type: 'void_elite', count: Math.round(5 + waveNum * 0.7), interval: Math.max(0.32, 0.9 - waveNum * 0.014), hpMult });
     if (waveNum >= 3) {
       groups.push({ type: 'phase_stalker', count: Math.round(4 + waveNum * 0.55), interval: 0.42, delay: 1.4, hpMult });
@@ -1166,6 +1665,37 @@ export function generateWaveDefinition(modeId, waveNum) {
     }
     if (waveNum === total) {
       groups.push({ type: 'abyssal_sovereign', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
+    }
+  } else if (modeId === 'frostbite') {
+    groups.push({ type: 'glacier_ravager', count: Math.round(6 + waveNum * 0.72), interval: Math.max(0.28, 0.85 - waveNum * 0.012), hpMult });
+    if (waveNum >= 3) {
+      groups.push({ type: 'frost_wraith', count: Math.round(4 + waveNum * 0.55), interval: 0.38, delay: 1.4, hpMult });
+    }
+    if (waveNum >= 6) {
+      groups.push({ type: 'cryo_behemoth', count: Math.round(2 + (waveNum - 5) * 0.38), interval: 1.15, delay: 2.2, hpMult });
+    }
+    if (waveNum % 10 === 0 && waveNum < total) {
+      const mbScale = 1 + (waveNum / 10 - 1) * 0.65;
+      groups.push({ type: 'glacial_sentinel', count: waveNum >= 30 ? 2 : 1, interval: 4.5, delay: 3.5, hpMult: mode.hpScale * mbScale });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'absolute_monarch', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
+    }
+  } else {
+    // apocalypse
+    groups.push({ type: 'omega_juggernaut', count: Math.round(5 + waveNum * 0.65), interval: Math.max(0.26, 0.82 - waveNum * 0.01), hpMult });
+    if (waveNum >= 2) {
+      groups.push({ type: 'quantum_stalker', count: Math.round(4 + waveNum * 0.55), interval: 0.34, delay: 1.2, hpMult });
+    }
+    if (waveNum >= 5) {
+      groups.push({ type: 'solar_splitter', count: Math.round(2 + (waveNum - 4) * 0.35), interval: 1.05, delay: 2.0, hpMult });
+    }
+    if (waveNum % 10 === 0 && waveNum < total) {
+      const mbScale = 1 + (waveNum / 10 - 1) * 0.7;
+      groups.push({ type: 'omega_harbinger', count: waveNum >= 30 ? 2 : 1, interval: 4.2, delay: 3.5, hpMult: mode.hpScale * mbScale });
+    }
+    if (waveNum === total) {
+      groups.push({ type: 'omega_singularity', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
     }
   }
 

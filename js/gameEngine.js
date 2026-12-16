@@ -2,6 +2,7 @@ import {
   DIFFICULTIES,
   ENEMY_TYPES,
   MAPS,
+  MAX_TOWER_LEVEL,
   MODIFIER_POOL,
   TOWERS,
   WORLD_HEIGHT,
@@ -102,7 +103,7 @@ export class GameEngine {
       typeId: t.typeId,
       x: t.x,
       y: t.y,
-      tier: Math.max(0, Math.min(3, t.tier || 0)),
+      tier: Math.max(0, Math.min(MAX_TOWER_LEVEL, t.tier || 0)),
       angle: t.angle || 0,
       cooldown: 0,
       targetMode: TARGET_MODES.includes(t.targetMode) ? t.targetMode : 'first',
@@ -196,7 +197,7 @@ export class GameEngine {
 
   getUpgradeCost(tower) {
     const def = TOWERS[tower.typeId];
-    if (!def || tower.tier >= 3) return null;
+    if (!def || tower.tier >= MAX_TOWER_LEVEL) return null;
     const baseCost = def.tiers[tower.tier + 1].upgradeCost;
     const mods = this.getModifiers();
     return Math.max(10, Math.round(baseCost * mods.upgradeCostMult));
@@ -211,6 +212,7 @@ export class GameEngine {
     const damage = tierDef.damage * mods.attackDamageMult;
     const range = tierDef.range * mods.attackRangeMult * debuffMult;
     const fireRate = tierDef.fireRate * mods.attackSpeedMult;
+    const attackInterval = 1 / fireRate;
     const critMult = 1 + mods.critChance * (CRIT_MULTIPLIER - 1);
 
     let theoDps = damage * fireRate * critMult;
@@ -235,6 +237,7 @@ export class GameEngine {
       damage,
       range,
       fireRate,
+      attackInterval,
       critChance: mods.critChance,
       armorPierce: tierDef.armorPierce || 0,
       camoDetect: Boolean(tierDef.camoDetect),
@@ -242,6 +245,7 @@ export class GameEngine {
       actualDps,
       totalDamage: tower.totalDamage,
       kills: tower.kills,
+      totalSpent: tower.totalSpent,
       rangeDebuffed: tower.rangeDebuffTimer > 0,
       tierDef,
       mods
@@ -301,7 +305,7 @@ export class GameEngine {
 
   upgradeSelectedTower() {
     const tower = this.getSelectedTower();
-    if (!tower || tower.tier >= 3) return false;
+    if (!tower || tower.tier >= MAX_TOWER_LEVEL) return false;
     const cost = this.getUpgradeCost(tower);
     if (cost === null || this.cash < cost) return false;
 
@@ -311,7 +315,7 @@ export class GameEngine {
     const def = TOWERS[tower.typeId];
     this.sound.playCoinChime(true);
     this._spawnParticles(tower.x, tower.y, def.accent, 18, 120);
-    this._addFloatingText(tower.x, tower.y - 22, `LV ${tower.tier + 1}!`, '#fde68a');
+    this._addFloatingText(tower.x, tower.y - 22, `LV ${tower.tier}!`, '#fde68a');
     this._emitHud();
     return true;
   }

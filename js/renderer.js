@@ -143,6 +143,73 @@ export class GameRenderer {
         ctx.lineWidth = 2;
         ctx.fillRect(-s.r, -s.r, s.r * 2, s.r * 2);
         ctx.strokeRect(-s.r, -s.r, s.r * 2, s.r * 2);
+      } else if (s.type === 'ice') {
+        ctx.fillStyle = '#0284c7';
+        ctx.strokeStyle = '#bae6fd';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3 - Math.PI / 6;
+          const rad = k % 2 === 0 ? s.r : s.r * 0.62;
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (s.type === 'oasis') {
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r + 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0ea5e9';
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r * 0.78, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#bae6fd';
+        ctx.beginPath();
+        ctx.arc(-5, -4, s.r * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (s.type === 'pillar') {
+        ctx.fillStyle = '#92400e';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#b45309';
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (s.type === 'node') {
+        const pulse = 0.75 + Math.sin(time * 4 + s.x) * 0.25;
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.fillRect(-s.r * 0.85, -s.r * 0.85, s.r * 1.7, s.r * 1.7);
+        ctx.strokeRect(-s.r * 0.85, -s.r * 0.85, s.r * 1.7, s.r * 1.7);
+        ctx.fillStyle = '#38bdf8';
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (s.type === 'rift') {
+        const pulse = 0.8 + Math.sin(time * 3.5 + s.y) * 0.2;
+        ctx.fillStyle = '#2e1065';
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r + 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#a855f7';
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r * 0.76, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f0abfc';
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r * 0.34, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
     }
@@ -226,12 +293,34 @@ export class GameRenderer {
 
     for (const t of engine.towers) {
       const def = TOWERS[t.typeId];
-      const lv = t.tier; // 0..3
+      const lv = t.tier; // 0..4
       ctx.save();
       ctx.translate(t.x, t.y);
 
-      // Lv 4 Aura ring
-      if (lv === 3) {
+      // Lv 2..4 Aura rings
+      if (lv === 4) {
+        ctx.save();
+        ctx.rotate(engine.simTime * 1.2);
+        ctx.strokeStyle = '#fde047';
+        ctx.globalAlpha = 0.82;
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([7, 4]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 23, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.rotate(-engine.simTime * 0.8);
+        ctx.strokeStyle = def.color;
+        ctx.globalAlpha = 0.65;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 19.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (lv === 3) {
         ctx.save();
         ctx.rotate(engine.simTime * 0.9);
         ctx.strokeStyle = def.color;
@@ -298,11 +387,11 @@ export class GameRenderer {
 
       ctx.restore();
 
-      // Small tier pips under tower
-      for (let p = 0; p <= lv; p++) {
-        const px = t.x - lv * 3.5 + p * 7;
+      // Small upgrade pips under tower (0 pips at Lv 0, up to 4 pips at Lv 4)
+      for (let p = 0; p < lv; p++) {
+        const px = t.x - (lv - 1) * 3.5 + p * 7;
         const py = t.y + 20;
-        ctx.fillStyle = def.color;
+        ctx.fillStyle = lv === 4 ? '#fde047' : def.color;
         ctx.beginPath();
         ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fill();

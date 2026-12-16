@@ -1,23 +1,25 @@
 import { TOWERS } from './data.js';
 
 /**
- * Procedurally generates a distinct inline SVG icon for every tower (8) and upgrade tier (0..3).
- * Tier 0 = Lv 1, Tier 1 = Lv 2, Tier 2 = Lv 3, Tier 3 = Lv 4.
+ * Procedurally generates a distinct inline SVG icon for every tower (8) and upgrade level (0..4).
+ * Level 0 = Base, Levels 1..4 = 4 upgrades.
  */
 export function getTowerTierIconSVG(towerId, tierIndex = 0) {
   const t = TOWERS[towerId] || TOWERS.scout;
-  const lv = Math.max(0, Math.min(3, tierIndex));
+  const lv = Math.max(0, Math.min(4, tierIndex));
   const c = t.color;
   const a = t.accent;
 
-  const aura = lv === 3
-    ? `<circle cx="32" cy="32" r="28" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>`
-    : lv === 2
-      ? `<circle cx="32" cy="32" r="26" fill="none" stroke="${c}" stroke-width="1.4" opacity="0.45"/>`
-      : '';
+  const aura = lv === 4
+    ? `<circle cx="32" cy="32" r="29" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="6 3" opacity="0.95"/><circle cx="32" cy="32" r="25" fill="none" stroke="${c}" stroke-width="1.6" opacity="0.75"/>`
+    : lv === 3
+      ? `<circle cx="32" cy="32" r="28" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>`
+      : lv === 2
+        ? `<circle cx="32" cy="32" r="26" fill="none" stroke="${c}" stroke-width="1.4" opacity="0.45"/>`
+        : '';
 
   const basePlate = lv >= 2
-    ? `<polygon points="32,8 53,20 53,44 32,56 11,44 11,20" fill="#0f172a" stroke="${c}" stroke-width="${lv === 3 ? 2.5 : 1.6}"/>`
+    ? `<polygon points="32,8 53,20 53,44 32,56 11,44 11,20" fill="#0f172a" stroke="${lv === 4 ? '#fde047' : c}" stroke-width="${lv >= 3 ? 2.5 : 1.6}"/>`
     : `<circle cx="32" cy="32" r="22" fill="#0f172a" stroke="${c}" stroke-width="1.6"/>`;
 
   let body = '';
@@ -56,7 +58,8 @@ export function getTowerTierIconSVG(towerId, tierIndex = 0) {
       ${lv >= 2 ? `<rect x="26" y="${yTop}" width="12" height="4" rx="1" fill="${c}"/>` : ''}
       ${lv >= 1 ? `<circle cx="40" cy="24" r="4.5" fill="#0f172a" stroke="#4ade80" stroke-width="1.8"/><circle cx="40" cy="24" r="1.5" fill="#4ade80"/>` : ''}
       <rect x="22" y="28" width="20" height="16" rx="4" fill="${c}"/>
-      ${lv === 3 ? `<path d="M18 36 L46 36 M32 22 L32 48" stroke="#ecfdf5" stroke-width="1.2" opacity="0.7"/>` : ''}`;
+      ${lv >= 3 ? `<path d="M18 36 L46 36 M32 22 L32 48" stroke="#ecfdf5" stroke-width="1.2" opacity="0.7"/>` : ''}
+      ${lv === 4 ? `<circle cx="32" cy="36" r="5" fill="#fde047"/>` : ''}`;
   } else if (towerId === 'frost') {
     const spikes = lv + 4;
     let pts = '';
@@ -76,7 +79,8 @@ export function getTowerTierIconSVG(towerId, tierIndex = 0) {
       <rect x="${32 - tubeW / 2}" y="${10 - lv}" width="${tubeW}" height="24" rx="4" fill="${c}" stroke="${a}" stroke-width="1.5"/>
       <ellipse cx="32" cy="${11 - lv}" rx="${tubeW / 2 - 2}" ry="3.5" fill="#0f172a"/>
       ${lv >= 2 ? `<circle cx="19" cy="40" r="3.5" fill="#fbbf24"/><circle cx="45" cy="40" r="3.5" fill="#fbbf24"/>` : ''}
-      ${lv === 3 ? `<circle cx="32" cy="36" r="6" fill="#ef4444" stroke="#fef08a" stroke-width="1.5"/>` : ''}`;
+      ${lv >= 3 ? `<circle cx="32" cy="36" r="6" fill="#ef4444" stroke="#fef08a" stroke-width="1.5"/>` : ''}
+      ${lv === 4 ? `<circle cx="32" cy="36" r="2.6" fill="#ffffff"/>` : ''}`;
   } else if (towerId === 'pyro') {
     const flameColor = lv >= 2 ? '#38bdf8' : '#f97316';
     const coreColor = lv >= 2 ? '#e0f2fe' : '#fef08a';
@@ -107,7 +111,8 @@ export function getTowerTierIconSVG(towerId, tierIndex = 0) {
       ${barrelSvg}
       <rect x="18" y="24" width="28" height="20" rx="5" fill="${c}" stroke="${a}" stroke-width="1.5"/>
       ${lv >= 2 ? `<rect x="22" y="30" width="20" height="4" rx="2" fill="#fde047"/>` : ''}
-      ${lv === 3 ? `<rect x="22" y="36" width="20" height="4" rx="2" fill="#f97316"/>` : ''}`;
+      ${lv >= 3 ? `<rect x="22" y="36" width="20" height="4" rx="2" fill="#f97316"/>` : ''}
+      ${lv === 4 ? `<circle cx="32" cy="34" r="4" fill="#ffffff" stroke="#fde047" stroke-width="1.5"/>` : ''}`;
   } else if (towerId === 'railgunner') {
     let railRings = '';
     for (let i = 0; i <= lv; i++) {
