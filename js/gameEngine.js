@@ -182,16 +182,33 @@ export class GameEngine {
   }
 
   getModifiers() {
-    const c = this.modifierCounts;
+    const net = {
+      attackSpeed: 0,
+      attackRange: 0,
+      attackDamage: 0,
+      enemySpeed: 0,
+      cashPerKill: 0,
+      upgradeCost: 0,
+      enemyHp: 0,
+      critChance: 0
+    };
+    for (const [id, count] of Object.entries(this.modifierCounts)) {
+      if (!count) continue;
+      const def = MODIFIER_POOL.find((m) => m.id === id);
+      if (def && def.stat in net) {
+        net[def.stat] += def.delta * count;
+      }
+    }
     return {
-      attackSpeedMult: 1 + (c.atk_speed || 0) * 0.05,
-      attackRangeMult: Math.max(0.45, 1 - (c.atk_range || 0) * 0.05),
-      attackDamageMult: 1 + (c.atk_damage || 0) * 0.1,
-      enemySpeedMult: 1 + (c.enemy_speed || 0) * 0.15,
-      cashPerKillMult: 1 + (c.cash_kill || 0) * 0.1,
-      upgradeCostMult: Math.max(0.4, 1 - (c.upgrade_cost || 0) * 0.1),
-      enemyHpMult: 1 + (c.enemy_hp || 0) * 0.15,
-      critChance: Math.min(0.85, (c.crit_chance || 0) * 0.08)
+      net,
+      attackSpeedMult: Math.max(0.25, 1 + net.attackSpeed),
+      attackRangeMult: Math.max(0.35, 1 + net.attackRange),
+      attackDamageMult: Math.max(0.3, 1 + net.attackDamage),
+      enemySpeedMult: Math.max(0.5, 1 + net.enemySpeed),
+      cashPerKillMult: Math.max(0.3, 1 + net.cashPerKill),
+      upgradeCostMult: Math.max(0.35, 1 + net.upgradeCost),
+      enemyHpMult: Math.max(0.5, 1 + net.enemyHp),
+      critChance: Math.max(0, Math.min(0.85, net.critChance))
     };
   }
 
@@ -438,6 +455,7 @@ export class GameEngine {
       slowTimer: 0,
       freezeTimer: 0,
       stunTimer: 0,
+      ccImmunityTimer: 0,
       burnStacks: [],
       dead: false,
       hitFlash: 0
@@ -498,12 +516,21 @@ export class GameEngine {
       }
 
       // Timers
+      if (e.ccImmunityTimer > 0) {
+        e.ccImmunityTimer = Math.max(0, e.ccImmunityTimer - dt);
+      }
       if (e.slowTimer > 0) {
         e.slowTimer -= dt;
         if (e.slowTimer <= 0) e.slowFactor = 0;
       }
-      if (e.freezeTimer > 0) e.freezeTimer = Math.max(0, e.freezeTimer - dt);
-      if (e.stunTimer > 0) e.stunTimer = Math.max(0, e.stunTimer - dt);
+      if (e.freezeTimer > 0) {
+        e.freezeTimer = Math.max(0, e.freezeTimer - dt);
+        if (e.freezeTimer === 0) e.ccImmunityTimer = Math.max(e.ccImmunityTimer, 1.1);
+      }
+      if (e.stunTimer > 0) {
+        e.stunTimer = Math.max(0, e.stunTimer - dt);
+        if (e.stunTimer === 0) e.ccImmunityTimer = Math.max(e.ccImmunityTimer, 1.1);
+      }
 
       // Acid Spitter range debuff aura
       if (e.rangeDebuffRadius > 0) {
@@ -548,7 +575,7 @@ export class GameEngine {
       const immobilized = e.freezeTimer > 0 || e.stunTimer > 0;
       if (!immobilized) {
         const burnSlow = e.burnStacks.length > 0 && !e.burnSlowImmune ? 0.12 : 0;
-        const totalSlow = Math.min(0.68, Math.max(e.slowFactor, burnSlow));
+        const totalSlow = Math.min(0.55, Math.max(e.slowFactor, burnSlow));
         const speed = e.baseSpeed * mods.enemySpeedMult * (1 - totalSlow);
         e.distance += speed * dt;
         const pt = this.getPointAtDistance(e.distance);
@@ -836,10 +863,13 @@ export class GameEngine {
         chainPoints.push({ x: current.x, y: current.y });
         const { amount, isCrit } = this._rollCrit(stats.damage * Math.pow(0.88, hop), stats.critChance);
         this._applyDamage(current, amount, tower, stats.armorPierce, isCrit);
-        if (tier.stunDuration > 0 && !current.isBoss) {
-          current.stunTimer = Math.max(current.stunTimer, tier.stunDuration);
-        } else if (tier.stunDuration > 0 && current.isBoss) {
-          current.stunTimer = Math.max(current.stunTimer, tier.stunDuration * 0.25);
+        if (
+          tier.stunDuration > 0 &&
+          current.ccImmunityTimer <= 0 &&
+          current.stunTimer <= 0 &&
+          current.freezeTimer <= 0
+        ) {
+          current.stunTimer = current.isBoss ? tier.stunDuration * 0.25 : tier.stunDuration;
         }
 
         // Find next nearest enemy
@@ -918,9 +948,14 @@ export class GameEngine {
           this._applyDamage(e, amount, tower, stats.armorPierce, isCrit);
           e.slowFactor = Math.max(e.slowFactor, tier.slowAmount);
           e.slowTimer = Math.max(e.slowTimer, tier.slowDuration);
-          if (tier.freezeDuration > 0) {
+          if (
+            tier.freezeDuration > 0 &&
+            e.ccImmunityTimer <= 0 &&
+            e.freezeTimer <= 0 &&
+            e.stunTimer <= 0
+          ) {
             const fDur = e.isBoss ? tier.freezeDuration * 0.25 : tier.freezeDuration;
-            e.freezeTimer = Math.max(e.freezeTimer, fDur);
+            e.freezeTimer = fDur;
           }
         }
       }

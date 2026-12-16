@@ -101,6 +101,35 @@
     </div>
   </div>
 
+  <!-- ==================== TOWER STATS & UPGRADES MODAL (SHOP) ==================== -->
+  <div id="tower-info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tower-info-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="tower-modal-brand">
+          <div id="tower-info-icon" class="tower-modal-icon"></div>
+          <div>
+            <div class="tower-modal-title-row">
+              <h2 id="tower-info-title">Scout</h2>
+              <span id="tower-info-role" class="role-tag">Rapid</span>
+            </div>
+            <p id="tower-info-desc" class="tower-modal-sub"></p>
+          </div>
+        </div>
+        <button id="btn-close-tower-info" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-content">
+        <div id="tower-info-overview" class="tower-overview-strip"></div>
+        <div id="tower-tiers-grid" class="tower-tiers-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="panel-hint">All 5 levels (Base Lv 0 + 4 Upgrades) shown at base unmodified values</span>
+        <div class="modal-footer-btns">
+          <button id="btn-done-tower-info" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== GAMEPLAY SCREEN ==================== -->
   <div id="game-screen" class="screen">
     <canvas id="game-canvas"></canvas>
@@ -171,31 +200,34 @@
 
     <!-- Selected Tower Upgrade / Sell Inspector -->
     <div id="tower-inspector" class="tower-inspector hidden">
-      <div class="inspector-left">
-        <div id="inspector-icon" class="inspector-icon"></div>
-        <div class="inspector-info">
-          <div class="inspector-title-row">
-            <h3 id="inspector-name">Scout</h3>
-            <span id="inspector-level" class="badge">Lv 0 / 4</span>
-          </div>
-          <p id="inspector-tier-name" class="inspector-tier-name">Service Sidearm</p>
-          <div class="inspector-controls-row">
-            <button id="btn-target-mode" class="btn-mini">Target: First</button>
-            <button id="btn-sell-tower" class="btn-mini btn-mini-danger">Sell ($120)</button>
+      <div class="inspector-top-row">
+        <div class="inspector-left">
+          <div id="inspector-icon" class="inspector-icon"></div>
+          <div class="inspector-info">
+            <div class="inspector-title-row">
+              <h3 id="inspector-name">Scout</h3>
+              <span id="inspector-level" class="badge">Lv 0 / 4</span>
+            </div>
+            <p id="inspector-tier-name" class="inspector-tier-name">Service Sidearm</p>
+            <div class="inspector-controls-row">
+              <button id="btn-target-mode" class="btn-mini">Target: First</button>
+              <button id="btn-sell-tower" class="btn-mini btn-mini-danger">Sell ($120)</button>
+            </div>
           </div>
         </div>
+        <div class="inspector-right">
+          <button id="btn-upgrade-tower" class="btn-upgrade">
+            <div id="upgrade-next-icon" class="upgrade-next-icon"></div>
+            <div class="upgrade-text">
+              <span id="upgrade-next-name" class="upgrade-name">Upgrade</span>
+              <span id="upgrade-next-desc" class="upgrade-desc"></span>
+            </div>
+            <span id="upgrade-cost" class="upgrade-cost">$250</span>
+          </button>
+          <button id="btn-close-inspector" class="icon-btn inspector-close" aria-label="Close">✕</button>
+        </div>
       </div>
-      <div class="inspector-right">
-        <button id="btn-upgrade-tower" class="btn-upgrade">
-          <div id="upgrade-next-icon" class="upgrade-next-icon"></div>
-          <div class="upgrade-text">
-            <span id="upgrade-next-name" class="upgrade-name">Upgrade</span>
-            <span id="upgrade-next-desc" class="upgrade-desc"></span>
-          </div>
-          <span id="upgrade-cost" class="upgrade-cost">$250</span>
-        </button>
-        <button id="btn-close-inspector" class="icon-btn inspector-close" aria-label="Close">✕</button>
-      </div>
+      <div id="inspector-preview-box" class="inspector-preview-box"></div>
     </div>
 
     <!-- Bottom Placement Deck & Next Wave Trigger -->

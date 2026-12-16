@@ -88,6 +88,78 @@ function fmtNum(n) {
   return Math.round(n).toLocaleString();
 }
 
+function getSpecialStatRows(towerId, tierDef, dmgMult = 1) {
+  const rows = [];
+  if (towerId === 'frost') {
+    rows.push({
+      label: 'Slow',
+      value: `${Math.round((tierDef.slowAmount || 0) * 100)}% (${tierDef.slowDuration}s)`
+    });
+    rows.push({
+      label: 'Freeze AoE',
+      value:
+        tierDef.freezeBurstRadius > 0
+          ? `${tierDef.freezeBurstRadius}px (${tierDef.freezeDuration}s)`
+          : '—'
+    });
+  } else if (towerId === 'mortar') {
+    rows.push({ label: 'Splash', value: `${tierDef.splashRadius}px` });
+    rows.push({
+      label: 'Clusters',
+      value: tierDef.clusterCount > 0 ? `${tierDef.clusterCount} bombs` : '—'
+    });
+    rows.push({
+      label: 'Napalm DoT',
+      value:
+        tierDef.napalmDps > 0
+          ? `${(tierDef.napalmDps * dmgMult).toFixed(1)}/s (${tierDef.napalmDuration}s)`
+          : '—'
+    });
+  } else if (towerId === 'pyro') {
+    rows.push({
+      label: 'Burn DoT',
+      value: `${(tierDef.burnDps * dmgMult).toFixed(1)}/s ×${tierDef.burnMaxStacks}`
+    });
+    rows.push({
+      label: 'Max Burn/s',
+      value: `${(tierDef.burnDps * dmgMult * tierDef.burnMaxStacks).toFixed(1)}/s (${tierDef.burnDuration}s)`
+    });
+    rows.push({
+      label: 'Flame Cone',
+      value: `${Math.round(((tierDef.coneAngle || 0.45) * 180) / Math.PI)}°${tierDef.blueFlame ? ' Plasma' : ''}`
+    });
+  } else if (towerId === 'tesla') {
+    rows.push({
+      label: 'Chain',
+      value: `${tierDef.chainCount} (${tierDef.chainRange}px)`
+    });
+    rows.push({
+      label: 'Stun',
+      value: tierDef.stunDuration > 0 ? `${tierDef.stunDuration}s` : '—'
+    });
+  } else if (towerId === 'turret') {
+    rows.push({
+      label: 'Barrels',
+      value: `${tierDef.barrelCount || 1}x${tierDef.heatGlow ? ' Thermal' : ''}`
+    });
+  } else if (towerId === 'railgunner') {
+    rows.push({ label: 'Pierce', value: `${tierDef.pierceCount} targets` });
+    rows.push({ label: 'Beam Width', value: `${tierDef.beamWidth}px` });
+  }
+  return rows;
+}
+
+function getTowerSignatureText(towerId, base) {
+  if (towerId === 'pyro') return `🔥 Burn: ${base.burnDps}/s ×${base.burnMaxStacks} (${base.burnDuration}s)`;
+  if (towerId === 'mortar') return `💥 Splash: ${base.splashRadius}px → Clusters & Napalm`;
+  if (towerId === 'frost') return `❄ Slow: ${Math.round(base.slowAmount * 100)}% → AoE Freeze`;
+  if (towerId === 'tesla') return `⚡ Chain: ${base.chainCount} targets (${base.chainRange}px) → Stun`;
+  if (towerId === 'railgunner') return `💠 Pierce: ${base.pierceCount} targets • ${Math.round(base.armorPierce * 100)}% Armor Shred`;
+  if (towerId === 'turret') return `⚙ Sustained Rotary Minigun → 4x Barrels`;
+  if (towerId === 'sniper') return `🎯 ${Math.round(base.armorPierce * 100)}% Armor Pierce → Camo & 100% Shred`;
+  return `🔫 Rapid Fire → Camo Sight & Pulse Rounds`;
+}
+
 function syncAudioControls() {
   const icon = profile.muted ? '🔇' : profile.volume < 0.4 ? '🔉' : '🔊';
   $('menu-audio-btn').textContent = icon;
@@ -168,6 +240,7 @@ function renderMenu() {
 
     const card = document.createElement('div');
     card.className = `tower-card${equipped ? ' equipped' : ''}${owned ? '' : ' locked'}`;
+    const baseRateSec = (1 / base.fireRate).toFixed(2);
     card.innerHTML = `
       <div class="tower-card-top">
         <div class="tower-card-icon">${getTowerTierIconSVG(t.id, 0)}</div>
@@ -182,10 +255,17 @@ function renderMenu() {
       <div class="tower-stats-mini">
         <div><span>COST</span>$${t.placeCost}</div>
         <div><span>DMG</span>${base.damage}</div>
-        <div><span>RANGE</span>${base.range}</div>
+        <div><span>RATE</span>${baseRateSec}s</div>
+        <div><span>RNG</span>${base.range}</div>
       </div>
+      <div class="tower-special-pill" title="${getTowerSignatureText(t.id, base)}">${getTowerSignatureText(t.id, base)}</div>
+      <button class="card-btn-info" type="button">📊 Stats &amp; Upgrades</button>
       <div class="tower-card-actions"></div>
     `;
+
+    card.querySelector('.card-btn-info').addEventListener('click', () => {
+      openTowerInfoModal(t.id);
+    });
 
     const actions = card.querySelector('.tower-card-actions');
     if (!owned) {
@@ -252,6 +332,60 @@ function renderMenu() {
 
     armoryEl.appendChild(card);
   }
+}
+
+// ==================== SHOP TOWER STATS & UPGRADES MODAL ====================
+function openTowerInfoModal(towerId) {
+  const t = TOWERS[towerId];
+  if (!t) return;
+
+  $('tower-info-icon').innerHTML = getTowerTierIconSVG(t.id, MAX_TOWER_LEVEL);
+  $('tower-info-title').textContent = t.name;
+  $('tower-info-role').textContent = t.starter ? `Starter • ${t.role}` : t.role;
+  $('tower-info-desc').textContent = t.desc;
+
+  const totalMaxCost = t.tiers.reduce((sum, tr, idx) => sum + (idx === 0 ? t.placeCost : tr.upgradeCost), 0);
+  $('tower-info-overview').innerHTML = `
+    <div class="overview-chip">Shop Unlock: <strong>${t.starter ? 'Free (Starter)' : `${fmtNum(t.shopCost)} Coins`}</strong></div>
+    <div class="overview-chip">Placement Cost: <strong>$${fmtNum(t.placeCost)}</strong></div>
+    <div class="overview-chip">Full Lv 4 Total Cost: <strong>$${fmtNum(totalMaxCost)}</strong></div>
+  `;
+
+  const grid = $('tower-tiers-grid');
+  grid.innerHTML = '';
+
+  t.tiers.forEach((tr, lv) => {
+    const rateSec = (1 / tr.fireRate).toFixed(2);
+    const specialRows = getSpecialStatRows(t.id, tr, 1);
+    const card = document.createElement('div');
+    card.className = `tier-blueprint-card${lv === MAX_TOWER_LEVEL ? ' tier-max' : ''}`;
+    card.innerHTML = `
+      <div class="tier-bp-head">
+        <div class="tier-bp-icon">${getTowerTierIconSVG(t.id, lv)}</div>
+        <div class="tier-bp-meta">
+          <div class="tier-bp-lv">
+            <span>LEVEL ${lv}${lv === 0 ? ' (BASE)' : ''}</span>
+            <span class="tier-bp-cost">${lv === 0 ? `$${t.placeCost}` : `+$${tr.upgradeCost}`}</span>
+          </div>
+          <div class="tier-bp-name">${tr.name}</div>
+        </div>
+      </div>
+      <p class="tier-bp-desc">${tr.desc}</p>
+      <div class="tier-bp-stats">
+        <div class="tier-bp-row"><span>Damage</span><strong>${tr.damage}</strong></div>
+        <div class="tier-bp-row"><span>Fire Rate</span><strong>${rateSec}s</strong></div>
+        <div class="tier-bp-row"><span>Range</span><strong>${tr.range}</strong></div>
+        <div class="tier-bp-row"><span>Armor Pierce</span><strong>${Math.round((tr.armorPierce || 0) * 100)}%</strong></div>
+        <div class="tier-bp-row"><span>Camo Vision</span><strong>${tr.camoDetect ? 'YES' : 'NO'}</strong></div>
+        ${specialRows
+          .map((sr) => `<div class="tier-bp-row special"><span>${sr.label}</span><strong>${sr.value}</strong></div>`)
+          .join('')}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  $('tower-info-modal').classList.remove('hidden');
 }
 
 // ==================== NEW GAME SETUP MODAL ====================
@@ -372,22 +506,37 @@ function renderGameDeck() {
 
 function updateModifiersStrip() {
   const container = $('hud-modifiers');
-  const entries = Object.entries(engine.modifierCounts).filter(([, count]) => count > 0);
-  if (entries.length === 0) {
+  const mods = engine.getModifiers();
+  const statMeta = [
+    { stat: 'attackDamage', label: 'ATK DMG', icon: '💥', invertGood: false },
+    { stat: 'attackSpeed', label: 'ATK SPD', icon: '⚡', invertGood: false },
+    { stat: 'attackRange', label: 'ATK RNG', icon: '🎯', invertGood: false },
+    { stat: 'critChance', label: 'CRIT', icon: '✦', invertGood: false },
+    { stat: 'cashPerKill', label: 'KILL CASH', icon: '💵', invertGood: false },
+    { stat: 'upgradeCost', label: 'UPG COST', icon: '🔧', invertGood: true },
+    { stat: 'enemyHp', label: 'ENEMY HP', icon: '🛡', invertGood: true },
+    { stat: 'enemySpeed', label: 'ENEMY SPD', icon: '💨', invertGood: true }
+  ];
+
+  const badges = [];
+  for (const m of statMeta) {
+    const val = mods.net[m.stat] || 0;
+    const pct = Math.round(val * 100);
+    if (pct === 0) continue;
+    const isBuff = m.invertGood ? pct < 0 : pct > 0;
+    const isDeadly = !isBuff && Math.abs(pct) >= 25;
+    const cls = isDeadly ? 'deadly' : isBuff ? 'buff' : 'debuff';
+    const sign = pct > 0 ? '+' : '';
+    badges.push(`<span class="mod-badge ${cls}">${isDeadly ? '☠' : m.icon} ${m.label} ${sign}${pct}%</span>`);
+  }
+
+  if (badges.length === 0) {
     container.classList.add('hidden');
     container.innerHTML = '';
     return;
   }
   container.classList.remove('hidden');
-  container.innerHTML = entries
-    .map(([id, count]) => {
-      const def = MODIFIER_POOL.find((m) => m.id === id);
-      if (!def) return '';
-      const totalPct = Math.round(def.delta * count * 100);
-      const sign = totalPct > 0 ? '+' : '';
-      return `<span class="mod-badge ${def.type}">${def.icon} ${def.label} ${sign}${totalPct}%</span>`;
-    })
-    .join('');
+  container.innerHTML = badges.join('');
 }
 
 function updateBossBar() {
@@ -432,12 +581,14 @@ function updateSelectedTowerUI() {
   $('btn-sell-tower').textContent = `Sell ($${Math.round(tower.totalSpent * 0.7)})`;
 
   const upgBtn = $('btn-upgrade-tower');
+  const previewBox = $('inspector-preview-box');
   if (tower.tier >= MAX_TOWER_LEVEL || nextCost === null) {
     upgBtn.disabled = true;
     $('upgrade-next-icon').innerHTML = getTowerTierIconSVG(tower.typeId, MAX_TOWER_LEVEL);
     $('upgrade-next-name').textContent = 'MAX LEVEL';
     $('upgrade-next-desc').textContent = 'Final tier unlocked';
     $('upgrade-cost').textContent = 'MAX';
+    previewBox.innerHTML = `<span class="preview-kicker">★ MAX TIER (LV ${MAX_TOWER_LEVEL})</span><span class="preview-chip"><span class="pv-cur">All upgrade systems at peak output</span></span>`;
   } else {
     const nextTier = def.tiers[tower.tier + 1];
     upgBtn.disabled = engine.cash < nextCost;
@@ -445,6 +596,49 @@ function updateSelectedTowerUI() {
     $('upgrade-next-name').textContent = `Lv ${tower.tier + 1}: ${nextTier.name}`;
     $('upgrade-next-desc').textContent = nextTier.desc;
     $('upgrade-cost').textContent = `$${nextCost}`;
+
+    // Build Before -> After stat comparison preview
+    const debuffMult = stats.rangeDebuffed ? 0.75 : 1;
+    const nextDmg = nextTier.damage * stats.mods.attackDamageMult;
+    const nextRate = 1 / (nextTier.fireRate * stats.mods.attackSpeedMult);
+    const nextRng = Math.round(nextTier.range * stats.mods.attackRangeMult * debuffMult);
+    const curRng = Math.round(stats.range);
+    const curPierce = Math.round(stats.armorPierce * 100);
+    const nextPierce = Math.round((nextTier.armorPierce || 0) * 100);
+    const curCamo = stats.camoDetect ? 'YES' : 'NO';
+    const nextCamo = nextTier.camoDetect ? 'YES' : 'NO';
+
+    const pairs = [
+      { label: 'DMG', cur: stats.damage.toFixed(1), next: nextDmg.toFixed(1) },
+      { label: 'Rate', cur: `${stats.attackInterval.toFixed(2)}s`, next: `${nextRate.toFixed(2)}s` },
+      { label: 'Range', cur: `${curRng}`, next: `${nextRng}` }
+    ];
+    if (curPierce !== nextPierce || curPierce > 0) {
+      pairs.push({ label: 'Pierce', cur: `${curPierce}%`, next: `${nextPierce}%` });
+    }
+    if (curCamo !== nextCamo) {
+      pairs.push({ label: 'Camo', cur: curCamo, next: nextCamo });
+    }
+
+    const curSpecial = getSpecialStatRows(tower.typeId, stats.tierDef, stats.mods.attackDamageMult);
+    const nextSpecial = getSpecialStatRows(tower.typeId, nextTier, stats.mods.attackDamageMult);
+    for (let i = 0; i < nextSpecial.length; i++) {
+      const cVal = curSpecial[i] ? curSpecial[i].value : '—';
+      const nVal = nextSpecial[i].value;
+      if (cVal === '—' && nVal === '—') continue;
+      pairs.push({ label: nextSpecial[i].label, cur: cVal, next: nVal });
+    }
+
+    previewBox.innerHTML =
+      `<span class="preview-kicker">Lv ${tower.tier} → Lv ${tower.tier + 1}:</span>` +
+      pairs
+        .map((p) => {
+          const changed = p.cur !== p.next;
+          return changed
+            ? `<span class="preview-chip changed"><span class="pv-label">${p.label}</span><span class="pv-cur">${p.cur}</span><span>→</span><span class="pv-next">${p.next}</span></span>`
+            : `<span class="preview-chip"><span class="pv-label">${p.label}</span><span class="pv-cur">${p.cur}</span></span>`;
+        })
+        .join('');
   }
 
   // Edge-of-Screen Tower DPS Counter Widget
@@ -456,10 +650,20 @@ function updateSelectedTowerUI() {
   $('dps-total-dmg').textContent = fmtNum(stats.totalDamage);
   $('dps-kills').textContent = String(stats.kills);
 
-  const dmgClass = stats.mods.attackDamageMult > 1 ? 'mod-up' : '';
-  const spdClass = stats.mods.attackSpeedMult > 1 ? 'mod-up' : '';
+  const dmgClass =
+    stats.mods.attackDamageMult > 1 ? 'mod-up' : stats.mods.attackDamageMult < 1 ? 'mod-down' : '';
+  const spdClass =
+    stats.mods.attackSpeedMult > 1 ? 'mod-up' : stats.mods.attackSpeedMult < 1 ? 'mod-down' : '';
   const rngClass = stats.rangeDebuffed || stats.mods.attackRangeMult < 1 ? 'mod-down' : '';
   const critClass = stats.critChance > 0 ? 'mod-up' : '';
+
+  const specialStatsHtml = getSpecialStatRows(tower.typeId, stats.tierDef, stats.mods.attackDamageMult)
+    .filter((sr) => sr.value !== '—')
+    .map(
+      (sr) =>
+        `<div class="dps-stat-line"><span>${sr.label}</span><strong class="mod-special">${sr.value}</strong></div>`
+    )
+    .join('');
 
   $('dps-stats-list').innerHTML = `
     <div class="dps-stat-line"><span>Damage</span><strong class="${dmgClass}">${stats.damage.toFixed(1)}</strong></div>
@@ -468,6 +672,7 @@ function updateSelectedTowerUI() {
     <div class="dps-stat-line"><span>Crit Chance</span><strong class="${critClass}">${Math.round(stats.critChance * 100)}%</strong></div>
     <div class="dps-stat-line"><span>Armor Pierce</span><strong>${Math.round(stats.armorPierce * 100)}%</strong></div>
     <div class="dps-stat-line"><span>Camo Vision</span><strong>${stats.camoDetect ? 'YES' : 'NO'}</strong></div>
+    ${specialStatsHtml}
     <div class="dps-stat-line"><span>Total Spent</span><strong>$${fmtNum(stats.totalSpent)}</strong></div>
   `;
 }
@@ -564,20 +769,23 @@ function updateEnemyTooltip() {
 function runModifierRoulette(chosen, onComplete) {
   const overlay = $('roulette-overlay');
   const slot = $('roulette-slot');
+  const titleEl = $('roulette-title');
   const iconEl = $('roulette-icon');
   const textEl = $('roulette-text');
   const descEl = $('roulette-desc');
 
   overlay.classList.remove('hidden');
-  slot.classList.remove('buff', 'debuff');
+  slot.classList.remove('buff', 'debuff', 'deadly');
+  titleEl.textContent = 'MODIFIER ROULETTE';
   descEl.textContent = 'Rolling permanent stacking modifier...';
 
   let step = 0;
   const totalSteps = 16;
+  const startOffset = Math.floor(Math.random() * MODIFIER_POOL.length);
 
   function tick() {
     if (step < totalSteps) {
-      const sample = MODIFIER_POOL[step % MODIFIER_POOL.length];
+      const sample = MODIFIER_POOL[(startOffset + step) % MODIFIER_POOL.length];
       iconEl.textContent = sample.icon;
       textEl.textContent = sample.title;
       sound.playRouletteTick(step);
@@ -587,12 +795,13 @@ function runModifierRoulette(chosen, onComplete) {
       iconEl.textContent = chosen.icon;
       textEl.textContent = chosen.title;
       descEl.textContent = chosen.desc;
-      slot.classList.add(chosen.type);
+      titleEl.textContent = chosen.deadly ? '⚠ DEADLY ANOMALY ⚠' : 'MODIFIER LOCKED';
+      slot.classList.add(chosen.deadly ? 'deadly' : chosen.type);
       sound.playRouletteLock(chosen.type === 'buff');
       setTimeout(() => {
         overlay.classList.add('hidden');
         onComplete();
-      }, 1550);
+      }, 1750);
     }
   }
   tick();
@@ -687,6 +896,12 @@ $('menu-volume-slider').addEventListener('input', (ev) => {
 $('btn-new-game').addEventListener('click', openSetupModal);
 $('btn-close-setup').addEventListener('click', () => $('setup-modal').classList.add('hidden'));
 $('btn-cancel-setup').addEventListener('click', () => $('setup-modal').classList.add('hidden'));
+
+$('btn-close-tower-info').addEventListener('click', () => $('tower-info-modal').classList.add('hidden'));
+$('btn-done-tower-info').addEventListener('click', () => $('tower-info-modal').classList.add('hidden'));
+$('tower-info-modal').addEventListener('click', (ev) => {
+  if (ev.target === $('tower-info-modal')) $('tower-info-modal').classList.add('hidden');
+});
 
 $('btn-start-match').addEventListener('click', () => {
   sound.unlock();

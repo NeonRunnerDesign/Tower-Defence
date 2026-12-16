@@ -147,72 +147,72 @@ export const TOWERS = {
       {
         name: 'Cryo Initiate',
         upgradeCost: 0,
-        damage: 14,
+        damage: 15,
         range: 155,
-        fireRate: 1.35,
-        slowAmount: 0.28,
-        slowDuration: 2.2,
+        fireRate: 1.25,
+        slowAmount: 0.22,
+        slowDuration: 2.0,
         freezeBurstRadius: 0,
         freezeDuration: 0,
         armorPierce: 0.15,
         camoDetect: false,
-        desc: 'Slows enemies by 28%'
+        desc: 'Chills enemies by 22%'
       },
       {
         name: 'Glacier Weaver',
         upgradeCost: 280,
-        damage: 24,
-        range: 175,
-        fireRate: 1.6,
-        slowAmount: 0.38,
-        slowDuration: 2.8,
-        freezeBurstRadius: 58,
-        freezeDuration: 0.35,
+        damage: 26,
+        range: 172,
+        fireRate: 1.45,
+        slowAmount: 0.3,
+        slowDuration: 2.4,
+        freezeBurstRadius: 54,
+        freezeDuration: 0.2,
         armorPierce: 0.25,
         camoDetect: false,
-        desc: 'Adds 58px AoE frost shatter'
+        desc: '54px frost shatter + brief freeze'
       },
       {
         name: 'Permafrost Arcanist',
         upgradeCost: 580,
-        damage: 42,
-        range: 195,
-        fireRate: 1.85,
-        slowAmount: 0.48,
-        slowDuration: 3.4,
-        freezeBurstRadius: 82,
-        freezeDuration: 0.7,
+        damage: 45,
+        range: 190,
+        fireRate: 1.65,
+        slowAmount: 0.38,
+        slowDuration: 2.8,
+        freezeBurstRadius: 76,
+        freezeDuration: 0.35,
         armorPierce: 0.35,
         camoDetect: true,
-        desc: 'Brief solid freeze + Camo vision'
+        desc: '0.35s freeze pulse + Camo vision'
       },
       {
         name: 'Absolute Zero Sovereign',
         upgradeCost: 1150,
-        damage: 74,
-        range: 225,
-        fireRate: 2.2,
-        slowAmount: 0.58,
-        slowDuration: 4.0,
-        freezeBurstRadius: 110,
-        freezeDuration: 1.1,
+        damage: 78,
+        range: 215,
+        fireRate: 1.85,
+        slowAmount: 0.45,
+        slowDuration: 3.2,
+        freezeBurstRadius: 98,
+        freezeDuration: 0.5,
         armorPierce: 0.5,
         camoDetect: true,
-        desc: 'Massive AoE freeze nova bursts'
+        desc: '98px AoE freeze nova bursts'
       },
       {
         name: 'Eternal Glacier Monarch',
         upgradeCost: 2300,
-        damage: 132,
-        range: 255,
-        fireRate: 2.65,
-        slowAmount: 0.68,
-        slowDuration: 4.8,
-        freezeBurstRadius: 140,
-        freezeDuration: 1.5,
+        damage: 140,
+        range: 242,
+        fireRate: 2.15,
+        slowAmount: 0.52,
+        slowDuration: 3.6,
+        freezeBurstRadius: 122,
+        freezeDuration: 0.65,
         armorPierce: 0.7,
         camoDetect: true,
-        desc: 'Colossal cryogenic shatterstorms'
+        desc: 'Heavy cryo shatterstorm bursts'
       }
     ]
   },
@@ -399,14 +399,14 @@ export const TOWERS = {
     placeCost: 600,
     color: '#a855f7',
     accent: '#e9d5ff',
-    desc: 'Discharges chain lightning across up to 4 enemies; upgrades add high-voltage stun arcs.',
+    desc: 'Discharges chain lightning across multiple enemies; upgrades add controlled stun arcs.',
     tiers: [
       {
         name: 'Arc Pylon',
         upgradeCost: 0,
-        damage: 32,
+        damage: 34,
         range: 165,
-        fireRate: 1.35,
+        fireRate: 1.3,
         chainCount: 3,
         chainRange: 105,
         stunDuration: 0,
@@ -417,51 +417,51 @@ export const TOWERS = {
       {
         name: 'Capacitor Spire',
         upgradeCost: 520,
-        damage: 54,
+        damage: 56,
         range: 185,
-        fireRate: 1.55,
+        fireRate: 1.48,
         chainCount: 4,
         chainRange: 120,
-        stunDuration: 0.25,
+        stunDuration: 0.16,
         armorPierce: 0.55,
         camoDetect: false,
-        desc: '4-target chain + brief micro-stun'
+        desc: '4-target chain + micro-jolt'
       },
       {
         name: 'Storm Conduit',
         upgradeCost: 1020,
-        damage: 88,
+        damage: 92,
         range: 205,
-        fireRate: 1.8,
+        fireRate: 1.68,
         chainCount: 4,
         chainRange: 138,
-        stunDuration: 0.55,
+        stunDuration: 0.28,
         armorPierce: 0.7,
         camoDetect: true,
-        desc: 'Strong stun arcs + Camo reveal'
+        desc: '0.28s stun arcs + Camo reveal'
       },
       {
         name: 'Megavolt Tempest Core',
         upgradeCost: 1950,
-        damage: 148,
-        range: 230,
-        fireRate: 2.1,
+        damage: 155,
+        range: 228,
+        fireRate: 1.9,
         chainCount: 4,
-        chainRange: 160,
-        stunDuration: 0.9,
+        chainRange: 158,
+        stunDuration: 0.42,
         armorPierce: 0.85,
         camoDetect: true,
-        desc: 'Overcharged 4-chain stun storm'
+        desc: 'Overcharged 4-chain shock arcs'
       },
       {
         name: 'Zeus Singularity Spire',
         upgradeCost: 3700,
-        damage: 260,
-        range: 265,
-        fireRate: 2.55,
+        damage: 270,
+        range: 258,
+        fireRate: 2.25,
         chainCount: 6,
-        chainRange: 190,
-        stunDuration: 1.25,
+        chainRange: 185,
+        stunDuration: 0.55,
         armorPierce: 1.0,
         camoDetect: true,
         desc: '6-target arcs with 100% armor shred'
@@ -963,11 +963,11 @@ export const DIFFICULTIES = {
     rewardMin: 3500,
     rewardMax: 4200,
     startCash: 850,
-    lives: 75,
-    hpScale: 2.45,
+    lives: 85,
+    hpScale: 2.18,
     color: '#f43f5e',
     bossName: 'Omega Singularity',
-    summary: 'Ultimate 60-wave endgame: regenerating Juggernauts, Quantum Stalkers, Splitters & Wave 60 Boss.'
+    summary: '60-wave endgame (no Camo): armored Vanguards, late-wave Regen Juggernauts & Wave 60 Boss.'
   }
 };
 
@@ -1411,42 +1411,69 @@ export const ENEMY_TYPES = {
     traits: ['Final Boss', 'Cryo Armor', 'Regen', 'Summoner', 'Range Debuff']
   },
 
-  // Omega Apocalypse Mode
+  // Omega Apocalypse Mode (No Camo; Regen introduced only after early waves)
+  omega_vanguard: {
+    id: 'omega_vanguard',
+    name: 'Omega Vanguard',
+    hp: 215,
+    speed: 48,
+    armor: 0.3,
+    reward: 24,
+    damage: 7,
+    radius: 13.5,
+    color: '#be123c',
+    outline: '#fda4af',
+    traits: ['Armored']
+  },
+  omega_warden: {
+    id: 'omega_warden',
+    name: 'Omega Warden',
+    hp: 6200,
+    speed: 30,
+    armor: 0.48,
+    reward: 420,
+    damage: 40,
+    radius: 24,
+    color: '#9f1239',
+    outline: '#fecdd3',
+    isBoss: true,
+    traits: ['Mini-Boss', 'Heavy Armor']
+  },
   omega_juggernaut: {
     id: 'omega_juggernaut',
     name: 'Omega Juggernaut',
-    hp: 720,
-    speed: 46,
-    armor: 0.72,
-    reward: 48,
+    hp: 660,
+    speed: 44,
+    armor: 0.66,
+    reward: 46,
     damage: 12,
     radius: 16.5,
     color: '#9f1239',
     outline: '#fda4af',
-    regenPerSec: 32,
+    regenPerSec: 28,
     traits: ['Heavy Armor', 'Regen']
   },
   quantum_stalker: {
     id: 'quantum_stalker',
-    name: 'Quantum Stalker',
-    hp: 240,
-    speed: 128,
-    armor: 0.25,
-    reward: 36,
-    damage: 8,
+    name: 'Quantum Striker',
+    hp: 185,
+    speed: 108,
+    armor: 0.16,
+    reward: 28,
+    damage: 7,
     radius: 11,
     color: '#e11d48',
     outline: '#fef08a',
-    camo: true,
-    traits: ['Ultra-Fast', 'Camo']
+    camo: false,
+    traits: ['Ultra-Fast']
   },
   solar_splitter: {
     id: 'solar_splitter',
     name: 'Solar Splitter',
-    hp: 490,
+    hp: 460,
     speed: 52,
-    armor: 0.35,
-    reward: 40,
+    armor: 0.32,
+    reward: 38,
     damage: 10,
     radius: 15.5,
     color: '#ea580c',
@@ -1459,16 +1486,16 @@ export const ENEMY_TYPES = {
   omega_harbinger: {
     id: 'omega_harbinger',
     name: 'Omega Harbinger',
-    hp: 11500,
+    hp: 10800,
     speed: 31,
-    armor: 0.65,
+    armor: 0.62,
     reward: 600,
     damage: 50,
     radius: 26,
     color: '#881337',
     outline: '#fb7185',
     isBoss: true,
-    regenPerSec: 110,
+    regenPerSec: 95,
     rangeDebuffRadius: 150,
     rangeDebuffInterval: 4.8,
     traits: ['Mini-Boss', 'Heavy Armor', 'Regen', 'Range Debuff']
@@ -1476,9 +1503,9 @@ export const ENEMY_TYPES = {
   omega_singularity: {
     id: 'omega_singularity',
     name: 'Omega Singularity',
-    hp: 135000,
+    hp: 115000,
     speed: 20,
-    armor: 0.68,
+    armor: 0.64,
     reward: 3500,
     damage: 100,
     radius: 34,
@@ -1486,12 +1513,12 @@ export const ENEMY_TYPES = {
     outline: '#fde047',
     isBoss: true,
     burnSlowImmune: true,
-    regenPerSec: 320,
+    regenPerSec: 240,
     summonType: 'quantum_stalker',
-    summonInterval: 4.5,
+    summonInterval: 4.8,
     summonCount: 3,
-    rangeDebuffRadius: 175,
-    rangeDebuffInterval: 4.8,
+    rangeDebuffRadius: 170,
+    rangeDebuffInterval: 5.0,
     traits: ['Final Boss', 'Heavy Armor', 'Regen', 'Summoner', 'Range Debuff', 'Fire Immune']
   }
 };
@@ -1576,6 +1603,83 @@ export const MODIFIER_POOL = [
     stat: 'critChance',
     delta: 0.08,
     desc: 'Towers gain +8% chance for 1.75x critical hits (stacks).'
+  },
+  {
+    id: 'deadly_enemy_hp',
+    label: 'ENEMY HP',
+    title: '+30% Enemy HP',
+    icon: '☠',
+    type: 'debuff',
+    deadly: true,
+    stat: 'enemyHp',
+    delta: 0.3,
+    desc: 'DEADLY: All enemies spawn with +30% max health!'
+  },
+  {
+    id: 'deadly_atk_speed',
+    label: 'ATK SPD',
+    title: '-40% Attack Speed',
+    icon: '⛓',
+    type: 'debuff',
+    deadly: true,
+    stat: 'attackSpeed',
+    delta: -0.4,
+    desc: 'DEADLY: All towers attack 40% slower!'
+  },
+  {
+    id: 'deadly_atk_damage',
+    label: 'ATK DMG',
+    title: '-25% Attack Damage',
+    icon: '🩸',
+    type: 'debuff',
+    deadly: true,
+    stat: 'attackDamage',
+    delta: -0.25,
+    desc: 'DEADLY: All towers deal 25% less damage!'
+  },
+  {
+    id: 'deadly_atk_range',
+    label: 'ATK RNG',
+    title: '-25% Attack Range',
+    icon: '🌫',
+    type: 'debuff',
+    deadly: true,
+    stat: 'attackRange',
+    delta: -0.25,
+    desc: 'DEADLY: Dense fog cuts all tower range by 25%!'
+  },
+  {
+    id: 'deadly_enemy_speed',
+    label: 'ENEMY SPD',
+    title: '+30% Enemy Speed',
+    icon: '🔥',
+    type: 'debuff',
+    deadly: true,
+    stat: 'enemySpeed',
+    delta: 0.3,
+    desc: 'DEADLY: Frenzied enemies sprint 30% faster!'
+  },
+  {
+    id: 'deadly_upg_cost',
+    label: 'UPG COST',
+    title: '+35% Upgrade Cost',
+    icon: '💸',
+    type: 'debuff',
+    deadly: true,
+    stat: 'upgradeCost',
+    delta: 0.35,
+    desc: 'DEADLY: Supply shortage increases upgrade costs by 35%!'
+  },
+  {
+    id: 'deadly_cash_cut',
+    label: 'KILL CASH',
+    title: '-25% Cash Per Kill',
+    icon: '📉',
+    type: 'debuff',
+    deadly: true,
+    stat: 'cashPerKill',
+    delta: -0.25,
+    desc: 'DEADLY: Kill bounties drop by 25%!'
   }
 ];
 
@@ -1682,16 +1786,21 @@ export function generateWaveDefinition(modeId, waveNum) {
       groups.push({ type: 'absolute_monarch', count: 1, interval: 1, delay: 4.5, hpMult: mode.hpScale });
     }
   } else {
-    // apocalypse
-    groups.push({ type: 'omega_juggernaut', count: Math.round(5 + waveNum * 0.65), interval: Math.max(0.26, 0.82 - waveNum * 0.01), hpMult });
-    if (waveNum >= 2) {
-      groups.push({ type: 'quantum_stalker', count: Math.round(4 + waveNum * 0.55), interval: 0.34, delay: 1.2, hpMult });
+    // apocalypse (No Camo; no Regen on early waves 1-14, ramps hard from Wave 15-60)
+    groups.push({ type: 'omega_vanguard', count: Math.round(6 + waveNum * 0.72), interval: Math.max(0.28, 0.85 - waveNum * 0.01), hpMult });
+    if (waveNum >= 4) {
+      groups.push({ type: 'quantum_stalker', count: Math.round(3 + waveNum * 0.52), interval: 0.38, delay: 1.4, hpMult });
     }
-    if (waveNum >= 5) {
-      groups.push({ type: 'solar_splitter', count: Math.round(2 + (waveNum - 4) * 0.35), interval: 1.05, delay: 2.0, hpMult });
+    if (waveNum >= 8) {
+      groups.push({ type: 'solar_splitter', count: Math.round(2 + (waveNum - 7) * 0.34), interval: 1.1, delay: 2.2, hpMult });
     }
-    if (waveNum % 10 === 0 && waveNum < total) {
-      const mbScale = 1 + (waveNum / 10 - 1) * 0.7;
+    if (waveNum >= 15) {
+      groups.push({ type: 'omega_juggernaut', count: Math.round(2 + (waveNum - 14) * 0.42), interval: 1.15, delay: 2.8, hpMult });
+    }
+    if (waveNum === 10) {
+      groups.push({ type: 'omega_warden', count: 1, interval: 1, delay: 3.5, hpMult: mode.hpScale });
+    } else if (waveNum % 10 === 0 && waveNum < total) {
+      const mbScale = 1 + (waveNum / 10 - 1) * 0.68;
       groups.push({ type: 'omega_harbinger', count: waveNum >= 30 ? 2 : 1, interval: 4.2, delay: 3.5, hpMult: mode.hpScale * mbScale });
     }
     if (waveNum === total) {
